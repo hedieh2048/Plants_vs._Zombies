@@ -3,9 +3,9 @@ package model.plants;
 public class ShooterPlant extends Plant {
     private int damage;
     private int fireRate;
-    private String bulletType;
+    private BulletType bulletType;
 
-    public ShooterPlant(String name, int sunCost, int damage, int fireRate, String bulletType) {
+    public ShooterPlant(String name, int sunCost, int damage, int fireRate, BulletType bulletType) {
         super(name, sunCost);
         this.damage = damage;
         this.fireRate = fireRate;
@@ -20,7 +20,7 @@ public class ShooterPlant extends Plant {
         return damage;
     }
 
-    public String getBulletType() {
+    public BulletType getBulletType() {
         return bulletType;
     }
 }
