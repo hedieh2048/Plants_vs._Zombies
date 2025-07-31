@@ -5,10 +5,10 @@ public  class Zombie {
     private int speed;
     private int damage;
 
-    public Zombie(int health, int speed, int damage) {
-        this.health = health;
-        this.speed = speed;
-        this.damage = damage;
+    public Zombie(ZombieType type) {
+        this.health = type.getHealth();
+        this.speed = type.getSpeed();
+        this.damage = type.getDamage();
     }
 
     public int getDamage() {
