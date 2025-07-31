@@ -1,6 +1,6 @@
 package model.zombies;
 
-public abstract class Zombie {
+public  class Zombie {
     private int health;
     private int speed;
     private int damage;
