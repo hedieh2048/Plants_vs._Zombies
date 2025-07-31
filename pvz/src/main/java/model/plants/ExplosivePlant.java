@@ -4,10 +4,10 @@ public class ExplosivePlant extends Plant {
     private int damage;
     private int radius;
 
-    public ExplosivePlant(String name, int sunCost, int damage, int radius) {
-        super(name, sunCost);
-        this.damage = damage;
-        this.radius = radius;
+    public ExplosivePlant(PlantType type) {
+        super(type.getName(), type.getSunCost());
+        this.damage = type.getDamage();
+        this.radius = type.getRadius();
     }
 
     public int getDamage() {

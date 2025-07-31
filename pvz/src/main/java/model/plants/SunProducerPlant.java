@@ -4,10 +4,10 @@ public class SunProducerPlant extends Plant {
     private int sunPerCycle;
     private int cycleTime;
 
-    public SunProducerPlant(String name, int sunCost, int sunPerCycle, int cycleTime) {
-        super(name, sunCost);
-        this.sunPerCycle = sunPerCycle;
-        this.cycleTime = cycleTime;
+    public SunProducerPlant(PlantType type) {
+        super(type.getName(), type.getSunCost());
+        this.sunPerCycle = type.getCycleTime();
+        this.cycleTime = type.getCycleTime();
     }
 
     public int getCycleTime() {

@@ -3,9 +3,9 @@ package model.plants;
 public class DefensivePlant extends Plant {
     private int health;
 
-    public DefensivePlant(String name, int sunCost, int health) {
-        super(name, sunCost);
-        this.health = health;
+    public DefensivePlant(PlantType type) {
+        super(type.getName(), type.getSunCost());
+        this.health = type.getHealth();
     }
 
     public int getHealth() {
