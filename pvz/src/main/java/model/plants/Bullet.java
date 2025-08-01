@@ -3,8 +3,8 @@ package model.plants;
 public class Bullet {
     private final ShooterPlant shooter;
     private int column;
-    public Bullet(ShooterPlant shooter , int column){
-        this.column=column;
+    public Bullet(ShooterPlant shooter){
+        this.column=shooter.getColumn();
         this.shooter=shooter;
     }
 
