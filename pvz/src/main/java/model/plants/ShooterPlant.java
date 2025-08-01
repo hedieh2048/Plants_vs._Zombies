@@ -5,8 +5,8 @@ public class ShooterPlant extends Plant {
     private int fireRate;
     private BulletType bulletType;
 
-    public ShooterPlant(PlantType type){
-        super(type.getName() , type.getSunCost());
+    public ShooterPlant(PlantType type  , int row , int column){
+        super(type.getName(), type.getSunCost() , row , column);
         this.damage = type.getDamage();
         this.fireRate = type.getFireRate();
         this.bulletType = type.getBulletType();
