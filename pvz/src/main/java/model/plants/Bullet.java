@@ -12,7 +12,7 @@ public class Bullet {
         return column;
     }
 
-    public Plant getShooter() {
+    public ShooterPlant getShooter() {
         return shooter;
     }
 
