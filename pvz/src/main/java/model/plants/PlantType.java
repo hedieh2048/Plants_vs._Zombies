@@ -9,7 +9,7 @@ public enum PlantType {
     SCAREDYSHROOM("ScaredyShroom", "Shooter", 125, 20, 2, BulletType.SMOKE),
 
     SUNFLOWER("Sunflower", "SunProducer", 50, 0, 0, null, 25, 10),
-    SUNSHROOM("SunShroom", "SunProducer", 25, 0, 0, null, 15, 10), // رشد بعداً کنترل میشه
+    SUNSHROOM("SunShroom", "SunProducer", 25, 0, 0, null, 15, 10),
 
     WALLNUT("WallNut", "Defensive", 50, 0, 0, null, 0, 0, 300),
 
