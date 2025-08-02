@@ -68,9 +68,9 @@ public class GameController {
         Plant plant = plantGrid[row][col];
         if (plant == null) return;
 
-        Thread t = plantThreads.remove(plant);
-        if (t instanceof ShooterThread shooter) shooter.stopThread();
-        else if (t instanceof SunProducerThread sunProd) sunProd.stopThread();
+        Thread thread = plantThreads.remove(plant);
+        if (thread instanceof ShooterThread) ((ShooterThread)thread).stopThread();
+        else if (thread instanceof SunProducerThread) ((SunProducerThread)thread).stopThread();
 
         plantGrid[row][col] = null;
     }
@@ -94,14 +94,19 @@ public class GameController {
             return;
         }
 
-//        Plant plant = plantGrid[row][next];
-//        if (plant != null) {
-//            int newHP = plant.getHealth() - zombie.getType().getDamage();
-//            plant.setHealth(newHP);
-//            if (newHP <= 0) removePlant(row, next);
-//        } else {
-//            zombie.setCol(next);
-//        }
+        Plant plant = plantGrid[row][next];
+        if (plant != null) {
+            int newHealthPlant = plant.getHealth() - zombie.getDamage();
+            plant.setHealth(newHealthPlant);
+            if (newHealthPlant < 0) {
+                if(plant instanceof DefensivePlant && !plant.getName().equals("DyingWallNut"))
+                    plant(((DefensivePlant) plant).getBackUp() , row , next);
+                removePlant(row, next);
+            }
+        }
+        else {
+            zombie.setColumn(next);
+        }
     }
 
     public void addBullet(Bullet bullet) {
@@ -116,13 +121,16 @@ public class GameController {
         List<Zombie> zombies = zombieRows[bullet.getShooter().getRow()];
         synchronized (zombies) {
             for (int i = zombies.size() - 1; i >= 0; i--) {
-                Zombie z = zombies.get(i);
-                if (z.getColumn() == bullet.getColumn()) {
-                    z.setHealth(z.getHealth() - bullet.getShooter().getDamage());
-                    if (z.getHealth() <= 0) {
-                        Thread t = zombieThreads.remove(z);
-                        if (t instanceof ZombieThread zt) zt.stopThread();
-                        zombies.remove(i);
+                Zombie zombie = zombies.get(i);
+                if (zombie.getColumn() == bullet.getColumn()) {
+                    zombie.setHealth(zombie.getHealth() - bullet.getShooter().getDamage());
+                    if (zombie.getHealth() <= 0) {
+                        if(zombie.getBackUp() == null) {
+                            Thread thread = zombieThreads.remove(zombie);
+                            ((ZombieThread) thread).stopThread();
+                            zombies.remove(i);
+                        }
+                        else zombie = zombie.getBackUp();
                     }
                     return true;
                 }
@@ -147,8 +155,8 @@ public class GameController {
                 for (int i = zombies.size() - 1; i >= 0; i--) {
                     Zombie z = zombies.get(i);
                     if (Math.abs(z.getColumn() - col) <= radius) {
-                        Thread t = zombieThreads.remove(z);
-                        if (t instanceof ZombieThread zt) zt.stopThread();
+                        Thread thread = zombieThreads.remove(z);
+                        if (thread instanceof ZombieThread) ((ZombieThread)thread).stopThread();
                         zombies.remove(i);
                     }
                 }
