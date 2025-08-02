@@ -5,10 +5,12 @@ public abstract class Plant{
     private final int sunCost;
     private final int column;
     private final int row;
+    private int health;
 
-    public Plant(String name, int sunCost , int row , int column) {
+    public Plant(String name, int sunCost , int health , int row , int column) {
         this.name = name;
         this.sunCost = sunCost;
+        this.health = health;
         this.column = column;
         this.row = row;
     }
@@ -27,5 +29,13 @@ public abstract class Plant{
 
     public int getRow() {
         return row;
+    }
+
+    public int getHealth() {
+        return health;
+    }
+
+    public void setHealth(int health) {
+        this.health = health;
     }
 }
