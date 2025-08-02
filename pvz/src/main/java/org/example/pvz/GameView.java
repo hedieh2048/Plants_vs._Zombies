@@ -3,6 +3,7 @@ package org.example.pvz;
 import controller.gameController.*;
 import javafx.animation.TranslateTransition;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -34,12 +35,14 @@ public class GameView extends Application {
 
     private PlantType selectedPlant = PlantType.SUNFLOWER;
 
+    private BorderPane root = new BorderPane();
+
+
+
     @Override
     public void start(Stage primaryStage) {
-        ZombieSpawnerThread spawnerThread = new ZombieSpawnerThread(controller);
-        spawnerThread.start();
+        controller.setView(this);
 
-        BorderPane root = new BorderPane();
         //root.setTop(createTopBar());
         root.getChildren().add(createGameGrid());
         gridPane.setLayoutY(120);
@@ -56,9 +59,13 @@ public class GameView extends Application {
         //--------------------------------
         Scene scene = new Scene(root, COLS * CELL_SIZE + 100, ROWS * CELL_SIZE + 80);
         primaryStage.setScene(scene);
-        primaryStage.setTitle("Plants vs Zombies (Simplified)");
+        primaryStage.setTitle("Plants vs Zombies");
         primaryStage.setFullScreen(true);
         primaryStage.show();
+
+        ZombieSpawnerThread spawnerThread = new ZombieSpawnerThread(controller);
+        spawnerThread.start();
+
 
 //        startGameLoop();
     }
@@ -113,20 +120,33 @@ public class GameView extends Application {
         cell.getChildren().add(image);
     }
 
-    public void moveZombie(int start , int duration , Zombie zombie){
-        zombieViews.get(zombie).setImage(new Image(getClass().getResource("/org/example/pvz/" + zombie.getName() + ".gif").toExternalForm()));
-        TranslateTransition moveAnimation = new TranslateTransition(Duration.seconds(duration), zombieViews.get(zombie));
-        int startX = 900-(85 * (COLS-start-1));
-        moveAnimation.setFromX(startX);
-        moveAnimation.setToX(start-85);
-        moveAnimation.play();
-    }
-    public void attackZombie(Zombie zombie){
-        zombieViews.get(zombie).setImage(new Image(getClass().getResource("/org/example/pvz/" + zombie.getName() + "Attack.gif").toExternalForm()));
-    }
-    public void createZombie(){
+    public void moveZombie(Zombie zombie) {
+        Platform.runLater(() -> {
+            ImageView img = zombieViews.get(zombie);
+            if (img == null) return;
+            TranslateTransition tt = new TranslateTransition(Duration.seconds((8.0 / zombie.getSpeed())), img);
 
+            int destX = -85;
+            tt.setByX(destX);
+            tt.play();
+        });
     }
+
+    public void attackZombie(Zombie zombie){
+        //zombieViews.get(zombie).setImage(new Image(getClass().getResource("/org/example/pvz/" + zombie.getName() + "Attack.gif").toExternalForm()));
+    }
+    public void createZombie(Zombie zombie) {
+        Platform.runLater(() -> {
+            Image image = new Image(getClass().getResource(
+                    "/org/example/pvz/" + zombie.getName() + ".gif").toExternalForm());
+            ImageView imageView = new ImageView(image);
+            imageView.setLayoutY(60 + zombie.getRow() * 105);
+            imageView.setLayoutX(900);
+            root.getChildren().add(imageView);
+            zombieViews.put(zombie, imageView);
+        });
+    }
+
 
 //    private void startGameLoop() {
 //        new AnimationTimer() {

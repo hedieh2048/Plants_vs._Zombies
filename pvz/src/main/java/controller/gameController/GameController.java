@@ -2,6 +2,7 @@ package controller.gameController;
 
 import model.plants.*;
 import model.zombies.*;
+import org.example.pvz.GameView;
 
 import java.util.*;
 
@@ -16,12 +17,18 @@ public class GameController {
     private final Map<Plant, Thread> plantThreads = new HashMap<>();
     private final Map<Zombie, Thread> zombieThreads = new HashMap<>();
 
+    private GameView view;
+
     private int sun = 150;
 
     public GameController() {
         for (int i = 0; i < rows; i++) {
             zombieRows[i] = Collections.synchronizedList(new ArrayList<>());
         }
+    }
+
+    public void setView(GameView view) {
+        this.view = view;
     }
 
     public synchronized int getSun() {
@@ -82,6 +89,7 @@ public class GameController {
         ZombieThread thread = new ZombieThread(this, zombie);
         thread.start();
         zombieThreads.put(zombie, thread);
+        view.createZombie(zombie);
     }
 
     public void moveZombieStep(Zombie zombie) {
@@ -96,6 +104,7 @@ public class GameController {
 
         Plant plant = plantGrid[row][next];
         if (plant != null) {
+            view.attackZombie(zombie);
             int newHealthPlant = plant.getHealth() - zombie.getDamage();
             plant.setHealth(newHealthPlant);
             if (newHealthPlant < 0) {
@@ -105,7 +114,9 @@ public class GameController {
             }
         }
         else {
+
             zombie.setColumn(next);
+            view.moveZombie(zombie);
         }
     }
 
