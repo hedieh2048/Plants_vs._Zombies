@@ -51,4 +51,8 @@ public  class Zombie {
     public void setColumn(int column) {
         this.column = column;
     }
+
+    public Zombie getBackUp() {
+        return backUp;
+    }
 }
