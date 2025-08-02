@@ -1,12 +1,12 @@
 package model.zombies;
 
 public enum ZombieType {
-    BASIC("BasicZombie",  100, 1, 10, false),
-    CONEHEAD("ConeheadZombie",  100, 1, 10, true),
-    FLAG("FlagZombie",  50, 2, 10, true),
-    NEWSPAPER("NewspaperZombie",  50, 1, 10, true),
-    LOSTNEWSPAPER("LostNewspaperZombie",  100, 2, 10, false),
-    SCREENDOOR("ScreenDoorZombie",  200, 1, 10, true);
+    BASIC("BasicZombie",  100, 1, 1, false),
+    CONEHEAD("ConeheadZombie",  100, 1, 1, true),
+    FLAG("FlagZombie",  50, 2, 1, true),
+    NEWSPAPER("NewspaperZombie",  50, 1, 1, true),
+    LOSTNEWSPAPER("LostNewspaperZombie",  100, 2, 1, false),
+    SCREENDOOR("ScreenDoorZombie",  200, 1, 1, true);
 
     private final String name;
     private final int health;
