@@ -23,7 +23,7 @@ public class ZombieThread extends Thread {
 
     @Override
     public void run() {
-        int interval = 1000 / zombie.getSpeed();
+        int interval = 5000 / zombie.getSpeed();
 
         while (isRunning() && zombie.getColumn() >= 0) {
             controller.moveZombieStep(zombie);
