@@ -11,7 +11,9 @@ public enum PlantType {
     SUNFLOWER("Sunflower", "SunProducer", 50, 0, 0, null, 25, 10),
     SUNSHROOM("SunShroom", "SunProducer", 25, 0, 0, null, 15, 10),
 
-    WALLNUT("WallNut", "Defensive", 50, 0, 0, null, 0, 0, 300),
+    WALLNUT("WallNut", "Defensive", 50, 0, 0, null, 0, 0, 10),
+    HALFWALLNUT("HalfWallNut", "Defensive", 50, 0, 0, null, 0, 0, 10),
+    DYINGWALLNUT("DyingWallNut", "Defensive", 50, 0, 0, null, 0, 0, 10),
 
     CHERRYBOMB("CherryBomb", "Explosive", 150, 999, 0, null, 0, 0, 0, 1),
     ICESHROOM("IceShroom", "Explosive", 75, 0, 0, null, 0, 0, 0, 10),
@@ -30,11 +32,11 @@ public enum PlantType {
 
 
     PlantType(String name, String category, int sunCost, int damage, int fireRate, BulletType bulletType) {
-        this(name, category, sunCost, damage, fireRate, bulletType, 0, 0, 0, 0);
+        this(name, category, sunCost, damage, fireRate, bulletType, 0, 0, 3, 0);
     }
 
     PlantType(String name, String category, int sunCost, int damage, int fireRate, BulletType bulletType, int sunProduction, int cycleTime) {
-        this(name, category, sunCost, damage, fireRate, bulletType, sunProduction, cycleTime, 0, 0);
+        this(name, category, sunCost, damage, fireRate, bulletType, sunProduction, cycleTime, 3, 0);
     }
 
     PlantType(String name, String category, int sunCost, int damage, int fireRate, BulletType bulletType, int sunProduction, int cycleTime, int health) {
