@@ -170,8 +170,8 @@ public class GameController {
             else if (t instanceof SunProducerThread s) s.stopThread();
         }
 
-        for (Thread t : zombieThreads.values()) {
-            if (t instanceof ZombieThread zt) zt.stopThread();
+        for (Thread thread : zombieThreads.values()) {
+            ((ZombieThread)thread).stopThread();
         }
 
         plantThreads.clear();
