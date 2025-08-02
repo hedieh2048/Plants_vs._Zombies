@@ -1,0 +1,184 @@
+package controller.gameController;
+
+import model.plants.*;
+import model.zombies.*;
+
+import java.util.*;
+
+public class GameController {
+    private final int rows = 5;
+    private final int cols = 9;
+
+    private final Plant[][] plantGrid = new Plant[rows][cols];
+    private final List<Zombie>[] zombieRows = new List[rows];
+    private final List<Bullet> bullets = Collections.synchronizedList(new ArrayList<>());
+
+    private final Map<Plant, Thread> plantThreads = new HashMap<>();
+    private final Map<Zombie, Thread> zombieThreads = new HashMap<>();
+
+    private int sun = 150;
+
+    public GameController() {
+        for (int i = 0; i < rows; i++) {
+            zombieRows[i] = Collections.synchronizedList(new ArrayList<>());
+        }
+    }
+
+    public synchronized int getSun() {
+        return sun;
+    }
+
+    public synchronized void addSun(int amount) {
+        sun += amount;
+    }
+
+    public synchronized void spendSun(int amount) {
+        sun -= amount;
+    }
+
+    public int getCols() {
+        return cols;
+    }
+
+    public boolean plant(Plant plant, int row, int col) {
+        if (plantGrid[row][col] != null || sun < plant.getSunCost()) return false;
+
+        plantGrid[row][col] = plant;
+        spendSun(plant.getSunCost());
+
+        Thread thread = null;
+
+        if (plant instanceof ShooterPlant) {
+            thread = new ShooterThread(this, (ShooterPlant) plant, row, col);
+        } else if (plant instanceof SunProducerPlant) {
+            thread = new SunProducerThread(this, (SunProducerPlant) plant, row, col);
+        } else if (plant instanceof ExplosivePlant) {
+            thread = new ExplosivePlantThread(this, (ExplosivePlant) plant, row, col);
+        }
+
+        if (thread != null) {
+            thread.start();
+            plantThreads.put(plant, thread);
+        }
+
+        return true;
+    }
+
+    public void removePlant(int row, int col) {
+        Plant plant = plantGrid[row][col];
+        if (plant == null) return;
+
+        Thread t = plantThreads.remove(plant);
+        if (t instanceof ShooterThread shooter) shooter.stopThread();
+        else if (t instanceof SunProducerThread sunProd) sunProd.stopThread();
+
+        plantGrid[row][col] = null;
+    }
+
+    public void spawnZombie(ZombieType type, int row) {
+        Zombie zombie = new Zombie(type , row , cols);
+        zombieRows[row].add(zombie);
+
+        ZombieThread thread = new ZombieThread(this, zombie);
+        thread.start();
+        zombieThreads.put(zombie, thread);
+    }
+
+    public void moveZombieStep(Zombie zombie) {
+        int row = zombie.getRow();
+        int col = zombie.getColumn();
+        int next = col - 1;
+
+        if (next < 0) {
+            stopGame();
+            return;
+        }
+
+//        Plant plant = plantGrid[row][next];
+//        if (plant != null) {
+//            int newHP = plant.getHealth() - zombie.getType().getDamage();
+//            plant.setHealth(newHP);
+//            if (newHP <= 0) removePlant(row, next);
+//        } else {
+//            zombie.setCol(next);
+//        }
+    }
+
+    public void addBullet(Bullet bullet) {
+        bullets.add(bullet);
+    }
+
+    public void removeBullet(Bullet bullet) {
+        bullets.remove(bullet);
+    }
+
+    public boolean checkBulletCollision(Bullet bullet) {
+        List<Zombie> zombies = zombieRows[bullet.getShooter().getRow()];
+        synchronized (zombies) {
+            for (int i = zombies.size() - 1; i >= 0; i--) {
+                Zombie z = zombies.get(i);
+                if (z.getColumn() == bullet.getColumn()) {
+                    z.setHealth(z.getHealth() - bullet.getShooter().getDamage());
+                    if (z.getHealth() <= 0) {
+                        Thread t = zombieThreads.remove(z);
+                        if (t instanceof ZombieThread zt) zt.stopThread();
+                        zombies.remove(i);
+                    }
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public void generateSunAt(int row, int col, int amount) {
+    }
+
+    public void collectSun(int amount) {
+        addSun(amount);
+    }
+
+    public void explodeAt(int row, int col, int radius) {
+        for (int r = row - radius; r <= row + radius; r++) {
+            if (r < 0 || r >= rows) continue;
+
+            List<Zombie> zombies = zombieRows[r];
+            synchronized (zombies) {
+                for (int i = zombies.size() - 1; i >= 0; i--) {
+                    Zombie z = zombies.get(i);
+                    if (Math.abs(z.getColumn() - col) <= radius) {
+                        Thread t = zombieThreads.remove(z);
+                        if (t instanceof ZombieThread zt) zt.stopThread();
+                        zombies.remove(i);
+                    }
+                }
+            }
+        }
+    }
+
+    public void stopGame() {
+        for (Thread t : plantThreads.values()) {
+            if (t instanceof ShooterThread s) s.stopThread();
+            else if (t instanceof SunProducerThread s) s.stopThread();
+        }
+
+        for (Thread t : zombieThreads.values()) {
+            if (t instanceof ZombieThread zt) zt.stopThread();
+        }
+
+        plantThreads.clear();
+        zombieThreads.clear();
+    }
+
+    public Plant[][] getPlantGrid() {
+        return plantGrid;
+    }
+
+    public List<Zombie>[] getZombieRows() {
+        return zombieRows;
+    }
+
+    public List<Bullet> getBullets() {
+        return bullets;
+    }
+}
