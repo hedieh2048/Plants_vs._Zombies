@@ -7,11 +7,13 @@ public  class Zombie {
     private final int row;
     private int column;
     private final Zombie backUp ;
+    private final String name;
 
     public Zombie(ZombieType type , int row , int column) {
         this.health = type.getHealth();
         this.speed = type.getSpeed();
         this.damage = type.getDamage();
+        this.name = type.getName();
         this.column=column;
         this.row=row;
         if(type.isResistant()){
@@ -54,5 +56,9 @@ public  class Zombie {
 
     public Zombie getBackUp() {
         return backUp;
+    }
+
+    public String getName() {
+        return name;
     }
 }
