@@ -5,7 +5,7 @@ public class SunProducerPlant extends Plant {
     private int cycleTime;
 
     public SunProducerPlant(PlantType type , int row , int column) {
-        super(type.getName(), type.getSunCost() , row , column);
+        super(type.getName(), type.getSunCost(), type.getHealth() , row , column);
         this.sunProduction = type.getSunProduction();
         this.cycleTime = type.getCycleTime();
     }
