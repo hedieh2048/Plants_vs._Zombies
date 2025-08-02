@@ -6,6 +6,7 @@ public  class Zombie {
     private final int damage;
     private final int row;
     private int column;
+    private final Zombie backUp ;
 
     public Zombie(ZombieType type , int row , int column) {
         this.health = type.getHealth();
@@ -13,6 +14,14 @@ public  class Zombie {
         this.damage = type.getDamage();
         this.column=column;
         this.row=row;
+        if(type.isResistant()){
+            if(type.equals(ZombieType.NEWSPAPER))
+                backUp = new Zombie(ZombieType.LOSTNEWSPAPER , row , column);
+            else
+                backUp = new Zombie(ZombieType.BASIC , row , column);
+        }
+        else backUp = null;
+
     }
 
     public int getDamage() {
