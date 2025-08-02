@@ -12,8 +12,8 @@ public enum PlantType {
     SUNSHROOM("SunShroom", "SunProducer", 25, 0, 0, null, 15, 10),
 
     WALLNUT("WallNut", "Defensive", 50, 0, 0, null, 0, 0, 2),
-    HALFWALLNUT("HalfWallNut", "Defensive", 50, 0, 0, null, 0, 0, 2),
-    DYINGWALLNUT("DyingWallNut", "Defensive", 50, 0, 0, null, 0, 0, 2),
+    HALFWALLNUT("HalfWallNut", "Defensive", 0, 0, 0, null, 0, 0, 2),
+    DYINGWALLNUT("DyingWallNut", "Defensive", 0, 0, 0, null, 0, 0, 2),
 
     CHERRYBOMB("CherryBomb", "Explosive", 150, 999, 0, null, 0, 0, 0, 1),
     ICESHROOM("IceShroom", "Explosive", 75, 0, 0, null, 0, 0, 0, 10),
