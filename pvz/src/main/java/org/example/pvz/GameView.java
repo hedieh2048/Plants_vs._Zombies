@@ -67,6 +67,7 @@ public class GameView extends Application {
         primaryStage.show();
 
         ZombieSpawnerThread spawnerThread = new ZombieSpawnerThread(controller);
+        controller.setZombieSpawnerThread(spawnerThread);
         spawnerThread.start();
 
 
@@ -142,10 +143,8 @@ public class GameView extends Application {
             ImageView img = zombieViews.get(zombie);
             if (img == null) return;
             img.setImage(new Image(getClass().getResource("/org/example/pvz/" + zombie.getName() + ".gif").toExternalForm()));
-            TranslateTransition tt = new TranslateTransition(Duration.seconds((8.0 / zombie.getSpeed())), img);
-
-            int destX = -CELL_WIDTH;
-            tt.setByX(destX);
+            TranslateTransition tt = new TranslateTransition(Duration.seconds((5.0 / zombie.getSpeed())), img);
+            tt.setByX(-CELL_WIDTH);
             tt.play();
         });
     }

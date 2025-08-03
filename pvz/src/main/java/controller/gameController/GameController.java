@@ -17,6 +17,8 @@ public class GameController {
     private final Map<Plant, Thread> plantThreads = new HashMap<>();
     private final Map<Zombie, Thread> zombieThreads = new HashMap<>();
 
+    ZombieSpawnerThread zombieSpawnerThread;
+
     private GameView view;
 
     private int sun = 150;
@@ -25,6 +27,10 @@ public class GameController {
         for (int i = 0; i < rows; i++) {
             zombieRows[i] = Collections.synchronizedList(new ArrayList<>());
         }
+    }
+
+    public void setZombieSpawnerThread(ZombieSpawnerThread zombieSpawnerThread) {
+        this.zombieSpawnerThread = zombieSpawnerThread;
     }
 
     public void setView(GameView view) {
@@ -96,6 +102,11 @@ public class GameController {
         thread.start();
         zombieThreads.put(zombie, thread);
         view.createZombie(zombie);
+    }
+    public void changeZombie(Zombie zombie){
+        Thread thread = zombieThreads.get(zombie);
+        ((ZombieThread)thread).
+        zombieThreads.put(zombie.getBackUp() , thread);
     }
 
     public void moveZombieStep(Zombie zombie) {
@@ -182,6 +193,7 @@ public class GameController {
     }
 
     public void stopGame() {
+        zombieSpawnerThread.stopSpawning();
         for (Thread t : plantThreads.values()) {
             if (t instanceof ShooterThread s) s.stopThread();
             else if (t instanceof SunProducerThread s) s.stopThread();
@@ -190,6 +202,7 @@ public class GameController {
         for (Thread thread : zombieThreads.values()) {
             ((ZombieThread)thread).stopThread();
         }
+
 
         plantThreads.clear();
         zombieThreads.clear();
