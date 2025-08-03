@@ -35,23 +35,27 @@ public class GameView extends Application {
 
     private GridPane gridPane;
     private Label sunLabel;
+    private HBox top;
+
+    private int level=6;
 
     private PlantType selectedPlant = PlantType.PEASHOOTER;
 
-    private BorderPane root = new BorderPane();
+    private final BorderPane root = new BorderPane();
 
 
 
     @Override
     public void start(Stage primaryStage) {
         controller.setView(this);
-
-        //root.setTop(createTopBar());
+        createTopBar();
         root.getChildren().add(createGameGrid());
         gridPane.setLayoutY(120);
         gridPane.setLayoutX(270);
         //---------------------------
-        Image bgImage = new Image(getClass().getResource("/org/example/pvz/Frontyard.jpg").toExternalForm());
+        Image bgImage;
+        if(level<=3)bgImage = new Image(getClass().getResource("/org/example/pvz/Frontyard.jpg").toExternalForm());
+        else bgImage= new Image(getClass().getResource("/org/example/pvz/FrontyardNight.jpg").toExternalForm());
         ImageView imageView = new ImageView(bgImage);
         imageView.setFitWidth(1500);
         imageView.setFitHeight(650);
@@ -71,19 +75,52 @@ public class GameView extends Application {
         spawnerThread.start();
 
 
-//        startGameLoop();
+
     }
 
-//    private HBox createTopBar() {
-//        sunLabel = new Label("Sun: " + controller.getSun());
-//        Button spawnZombieBtn = new Button("Spawn Zombie");
-//        spawnZombieBtn.setOnAction(e -> controller.spawnZombie(ZombieType.BASIC, (int)(Math.random() * 5)));
-//
-//        HBox top = new HBox(20, sunLabel, spawnZombieBtn);
-//        top.setAlignment(Pos.CENTER_LEFT);
-//        top.setStyle("-fx-padding: 10; -fx-background-color: #ccf;");
-//        return top;
-//    }
+    private void createTopBar() {
+        top = new HBox();
+        top.setAlignment(Pos.BOTTOM_LEFT);
+        top.setPrefHeight(78);
+        ImageView imageView = new ImageView(new Image(getClass().getResource("/org/example/pvz/CardsBoard.jpg").toExternalForm()));
+        root.getChildren().add(imageView);
+        root.setTop(top);
+        sunLabel = new Label(Integer.toString(controller.getSun()));
+        sunLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: black; -fx-padding: 30px 27px 0px 27px; -fx-font-weight: bold; ");
+        top.getChildren().add(sunLabel);
+        if(level <= 3){
+            addCard(PlantType.PEASHOOTER);
+            addCard(PlantType.SUNFLOWER);
+            if(level >= 2){
+                addCard(PlantType.SNOWPEA);
+                addCard(PlantType.CHERRYBOMB);
+            }
+            if(level == 3){
+                addCard(PlantType.REPEATER);
+                addCard(PlantType.WALLNUT);
+            }
+        }
+        else{
+            addCard(PlantType.PUFFSHROOM);
+            addCard(PlantType.SUNSHROOM);
+            if(level >= 5){
+                addCard(PlantType.FUMESHROOM);
+                addCard(PlantType.DOOMSHROOM);
+            }
+            if(level == 6){
+                addCard(PlantType.ICESHROOM);
+                addCard(PlantType.SCAREDYSHROOM);
+            }
+        }
+
+    }
+    void addCard(PlantType type){
+        ImageView imageView = new ImageView(new Image(getClass().getResource("/org/example/pvz/" + type.getName() +"Card.jpg").toExternalForm()));
+        imageView.setOnMouseClicked(event ->{
+            selectedPlant = type;
+        });
+        top.getChildren().add(imageView);
+    }
 
     private GridPane createGameGrid() {
         gridPane = new GridPane();
@@ -129,6 +166,7 @@ public class GameView extends Application {
             StackPane cell = gridCells[row][col];
             cell.getChildren().clear();
             cell.getChildren().add(image);
+            sunLabel.setText(Integer.toString(controller.getSun()));
         });
     }
     public void clearCell(int row , int col){
@@ -175,7 +213,14 @@ public class GameView extends Application {
     public void removeZombie(Zombie zombie){
         Platform.runLater(() -> {
             ImageView imageView = zombieViews.remove(zombie);
-            root.getChildren().remove(imageView);
+            if(zombie.getName().equals("LostNewspaperZombie"))imageView.setImage(new Image(getClass().getResource("/org/example/pvz/Die.gif").toExternalForm()));
+            else imageView.setImage(new Image(getClass().getResource("/org/example/pvz/ZombieDie.gif").toExternalForm()));
+            TranslateTransition tt = new TranslateTransition(Duration.seconds(3) , imageView);
+            tt.setByX(0);
+            tt.play();
+            tt.setOnFinished(event -> {
+                root.getChildren().remove(imageView);
+            });
         });
     }
     public void createBullet(Bullet bullet){
