@@ -114,16 +114,17 @@ public class GameView extends Application {
         }
     }
 
-    private void updateCell(int row, int col, ImageView image) {
-        StackPane cell = gridCells[row][col];
-        cell.getChildren().clear();
-        cell.getChildren().add(image);
+    public void updateCell(int row, int col, ImageView image) {
+            StackPane cell = gridCells[row][col];
+            cell.getChildren().clear();
+            cell.getChildren().add(image);
     }
 
     public void moveZombie(Zombie zombie) {
         Platform.runLater(() -> {
             ImageView img = zombieViews.get(zombie);
             if (img == null) return;
+            img.setImage(new Image(getClass().getResource("/org/example/pvz/" + zombie.getName() + ".gif").toExternalForm()));
             TranslateTransition tt = new TranslateTransition(Duration.seconds((8.0 / zombie.getSpeed())), img);
 
             int destX = -85;
@@ -133,12 +134,11 @@ public class GameView extends Application {
     }
 
     public void attackZombie(Zombie zombie){
-        //zombieViews.get(zombie).setImage(new Image(getClass().getResource("/org/example/pvz/" + zombie.getName() + "Attack.gif").toExternalForm()));
+        zombieViews.get(zombie).setImage(new Image(getClass().getResource("/org/example/pvz/" + zombie.getName() + "Attack.gif").toExternalForm()));
     }
     public void createZombie(Zombie zombie) {
         Platform.runLater(() -> {
-            Image image = new Image(getClass().getResource(
-                    "/org/example/pvz/" + zombie.getName() + ".gif").toExternalForm());
+            Image image = new Image(getClass().getResource("/org/example/pvz/" + zombie.getName() + ".gif").toExternalForm());
             ImageView imageView = new ImageView(image);
             imageView.setLayoutY(60 + zombie.getRow() * 105);
             imageView.setLayoutX(900);
