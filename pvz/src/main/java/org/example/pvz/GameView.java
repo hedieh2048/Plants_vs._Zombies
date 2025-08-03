@@ -30,6 +30,7 @@ public class GameView extends Application {
 
     private final Map<Zombie, ImageView> zombieViews = new HashMap<>();
     private final Map<Plant, ImageView> plantViews = new HashMap<>();
+    private final Map<Bullet, ImageView> bulletViews = new HashMap<>();
 
     private GridPane gridPane;
     private Label sunLabel;
