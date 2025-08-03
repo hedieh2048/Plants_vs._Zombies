@@ -19,6 +19,7 @@ public class BulletThread extends Thread {
             if (hit) break;
 
             bullet.setColumn(bullet.getColumn() + 1);
+            controller.getView().moveBullet(bullet);
 
             try {
                 Thread.sleep(200);

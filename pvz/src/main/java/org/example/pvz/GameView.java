@@ -173,6 +173,16 @@ public class GameView extends Application {
             bulletViews.put(bullet, imageView);
         });
     }
+    public void moveBullet(Bullet bullet) {
+        Platform.runLater(() -> {
+            ImageView img = bulletViews.get(bullet);
+            if (img == null) return;
+            TranslateTransition tt = new TranslateTransition(Duration.millis((100)), img);
+
+            tt.setByX(CELL_WIDTH);
+            tt.play();
+        });
+    }
 //    private void startGameLoop() {
 //        new AnimationTimer() {
 //            @Override
