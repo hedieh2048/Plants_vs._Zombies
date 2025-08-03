@@ -26,7 +26,13 @@ public class ZombieSpawnerThread extends Thread {
                 Thread.sleep(waitTime);
 
                 int row = random.nextInt(5);
-                ZombieType type = ZombieType.BASIC;
+                int typeNumber = random.nextInt(7);
+                ZombieType type;
+                if(typeNumber <3) type=ZombieType.BASIC;
+                else if(typeNumber <5)type=ZombieType.CONEHEAD;
+                else if(typeNumber == 5)type=ZombieType.NEWSPAPER;
+                else type = ZombieType.SCREENDOOR;
+
                 controller.spawnZombie(type, row);
             } catch (InterruptedException ignored) {}
         }
