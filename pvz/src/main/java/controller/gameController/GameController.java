@@ -104,6 +104,7 @@ public class GameController {
         view.createZombie(zombie);
     }
     public void changeZombie(Zombie zombie){
+        zombie.getBackUp().setColumn(zombie.getColumn());
         Thread thread = zombieThreads.remove(zombie);
         ((ZombieThread)thread).setZombie(zombie.getBackUp());
         zombieThreads.put(zombie.getBackUp() , thread);
@@ -161,7 +162,7 @@ public class GameController {
                             ((ZombieThread) thread).stopThread();
                             zombies.remove(i);
                         }
-                        else zombie = zombie.getBackUp();
+                        else changeZombie(zombie);
                     }
                     return true;
                 }
