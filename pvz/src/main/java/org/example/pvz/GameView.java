@@ -29,6 +29,7 @@ public class GameView extends Application {
     private final StackPane[][] gridCells = new StackPane[ROWS][COLS];
 
     private final Map<Zombie, ImageView> zombieViews = new HashMap<>();
+    private final Map<Plant, ImageView> plantViews = new HashMap<>();
 
     private GridPane gridPane;
     private Label sunLabel;
