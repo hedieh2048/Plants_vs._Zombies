@@ -183,48 +183,6 @@ public class GameView extends Application {
             tt.play();
         });
     }
-//    private void startGameLoop() {
-//        new AnimationTimer() {
-//            @Override
-//            public void handle(long now) {
-//                updateView();
-//            }
-//        }.start();
-//    }
-//
-//    private void updateView() {
-//
-//        sunLabel.setText("Sun: " + controller.getSun());
-//
-//
-//        for (int row = 0; row < ROWS; row++) {
-//            for (int col = 0; col < COLS; col++) {
-//                StackPane cell = gridCells[row][col];
-//                cell.getChildren().removeIf(node -> node instanceof ImageView && !"Plant".equals(node.getId()));
-//            }
-//        }
-//
-//
-//        for (int row = 0; row < ROWS; row++) {
-//            for (Zombie zombie : controller.getZombieRows()[row]) {
-//                Image image = new Image(getClass().getResource("/org/example/pvz/" + zombie.getName() + ".gif").toExternalForm());
-//                ImageView img = new ImageView(image);
-//                img.setFitWidth(50);
-//                img.setFitHeight(50);
-//                gridCells[row][zombie.getColumn()].getChildren().add(img);
-//            }
-//        }
-//
-//
-//        for (Bullet bullet : controller.getBullets()) {
-//            Image image = new Image(getClass().getResource("/org/example/pvz/" + bullet.getShooter().getBulletType()  + "jpg").toExternalForm());
-//            ImageView img = new ImageView(image);
-//            img.setFitWidth(20);
-//            img.setFitHeight(20);
-//            gridCells[bullet.getShooter().getRow()][bullet.getColumn()].getChildren().add(img);
-//        }
-//    }
-
     public static void main(String[] args) {
         launch();
     }
