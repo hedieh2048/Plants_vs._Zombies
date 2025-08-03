@@ -21,7 +21,8 @@ import java.util.Map;
 
 public class GameView extends Application {
 
-    private final int CELL_SIZE = 80;
+    private final int CELL_HEIGHT = 105;
+    private final int CELL_WIDTH=87;
     private final int ROWS = 5;
     private final int COLS = 9;
 
@@ -59,7 +60,7 @@ public class GameView extends Application {
         root.getChildren().add(imageView);
         imageView.toBack();
         //--------------------------------
-        Scene scene = new Scene(root, COLS * CELL_SIZE + 100, ROWS * CELL_SIZE + 80);
+        Scene scene = new Scene(root, 800, 600);
         primaryStage.setScene(scene);
         primaryStage.setTitle("Plants vs Zombies");
         primaryStage.setFullScreen(true);
@@ -89,8 +90,8 @@ public class GameView extends Application {
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLS; col++) {
                 StackPane cell = new StackPane();
-                cell.setMaxSize(87, 105);
-                cell.setMinSize(87, 105);
+                cell.setMaxSize(CELL_WIDTH, CELL_HEIGHT);
+                cell.setMinSize(CELL_WIDTH, CELL_HEIGHT);
 
                 int r = row, c = col;
                 cell.setOnMouseClicked(e -> onCellClicked(r, c));
@@ -143,7 +144,7 @@ public class GameView extends Application {
             img.setImage(new Image(getClass().getResource("/org/example/pvz/" + zombie.getName() + ".gif").toExternalForm()));
             TranslateTransition tt = new TranslateTransition(Duration.seconds((8.0 / zombie.getSpeed())), img);
 
-            int destX = -85;
+            int destX = -CELL_WIDTH;
             tt.setByX(destX);
             tt.play();
         });
@@ -156,13 +157,12 @@ public class GameView extends Application {
         Platform.runLater(() -> {
             Image image = new Image(getClass().getResource("/org/example/pvz/" + zombie.getName() + ".gif").toExternalForm());
             ImageView imageView = new ImageView(image);
-            imageView.setLayoutY(60 + zombie.getRow() * 105);
+            imageView.setLayoutY(60 + zombie.getRow() * CELL_HEIGHT);
             imageView.setLayoutX(900);
             root.getChildren().add(imageView);
             zombieViews.put(zombie, imageView);
         });
     }
-
 
 //    private void startGameLoop() {
 //        new AnimationTimer() {
