@@ -5,8 +5,12 @@ import model.zombies.*;
 
 public class ZombieThread extends Thread {
     private final GameController controller;
-    private final Zombie zombie;
+    private Zombie zombie;
     private boolean running = true;
+
+    public void setZombie(Zombie zombie) {
+        this.zombie = zombie;
+    }
 
     public ZombieThread(GameController controller, Zombie zombie) {
         this.controller = controller;

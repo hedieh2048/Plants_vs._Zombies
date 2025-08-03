@@ -162,6 +162,12 @@ public class GameView extends Application {
             zombieViews.put(zombie, imageView);
         });
     }
+    public void changeZombie(Zombie zombie){
+        ImageView imageView = zombieViews.remove(zombie);
+        Image image = new Image(getClass().getResource("/org/example/pvz/" + zombie.getBackUp().getName() + ".gif").toExternalForm());
+        imageView.setImage(image);
+        zombieViews.put(zombie.getBackUp() , imageView);
+    }
     public void createBullet(Bullet bullet){
         Platform.runLater(() -> {
             Image image = new Image(getClass().getResource("/org/example/pvz/" + bullet.getShooter().getBulletType() + ".jpg").toExternalForm());

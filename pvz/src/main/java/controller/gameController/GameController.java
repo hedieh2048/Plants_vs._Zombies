@@ -104,9 +104,12 @@ public class GameController {
         view.createZombie(zombie);
     }
     public void changeZombie(Zombie zombie){
-        Thread thread = zombieThreads.get(zombie);
-        ((ZombieThread)thread).
+        Thread thread = zombieThreads.remove(zombie);
+        ((ZombieThread)thread).setZombie(zombie.getBackUp());
         zombieThreads.put(zombie.getBackUp() , thread);
+        zombieRows[zombie.getRow()].add(zombie.getBackUp());
+        zombieRows[zombie.getRow()].remove(zombie);
+        view.changeZombie(zombie);
     }
 
     public void moveZombieStep(Zombie zombie) {
