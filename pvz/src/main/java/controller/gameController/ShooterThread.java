@@ -31,7 +31,7 @@ public class ShooterThread extends Thread {
         while (isRunning()) {
             Bullet bullet = new Bullet(plant);
             controller.addBullet(bullet);
-
+            controller.getView().createBullet(bullet);
             BulletThread bulletThread = new BulletThread(controller, bullet);
             bulletThread.start();
 

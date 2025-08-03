@@ -36,7 +36,7 @@ public class GameView extends Application {
     private GridPane gridPane;
     private Label sunLabel;
 
-    private PlantType selectedPlant = PlantType.SUNFLOWER;
+    private PlantType selectedPlant = PlantType.PEASHOOTER;
 
     private BorderPane root = new BorderPane();
 
@@ -163,7 +163,16 @@ public class GameView extends Application {
             zombieViews.put(zombie, imageView);
         });
     }
-
+    public void createBullet(Bullet bullet){
+        Platform.runLater(() -> {
+            Image image = new Image(getClass().getResource("/org/example/pvz/" + bullet.getShooter().getBulletType() + ".jpg").toExternalForm());
+            ImageView imageView = new ImageView(image);
+            imageView.setLayoutY(140 + bullet.getShooter().getRow() * CELL_HEIGHT);
+            imageView.setLayoutX(340 + bullet.getShooter().getColumn() * CELL_WIDTH);
+            root.getChildren().add(imageView);
+            bulletViews.put(bullet, imageView);
+        });
+    }
 //    private void startGameLoop() {
 //        new AnimationTimer() {
 //            @Override

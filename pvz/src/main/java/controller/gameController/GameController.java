@@ -31,6 +31,10 @@ public class GameController {
         this.view = view;
     }
 
+    public GameView getView() {
+        return view;
+    }
+
     public synchronized int getSun() {
         return sun;
     }
