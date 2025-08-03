@@ -111,14 +111,28 @@ public class GameView extends Application {
         };
         if (plant != null && controller.plant(plant, row, col)) {
             Image image = new Image(getClass().getResource("/org/example/pvz/" + plant.getName() + ".gif").toExternalForm());
-            updateCell(row, col, new ImageView(image));
+            plantViews.put(plant , new ImageView(image));
+            updateCell(row, col, plant);
         }
     }
 
-    public void updateCell(int row, int col, ImageView image) {
+    public void updateCell(int row, int col, Plant plant) {
+        Platform.runLater(() -> {
+            ImageView image = plantViews.get(plant);
+            if(image == null) {
+                image = new ImageView(new Image(getClass().getResource("/org/example/pvz/" + plant.getName() + ".gif").toExternalForm()));
+                plantViews.put(plant , image);
+            }
             StackPane cell = gridCells[row][col];
             cell.getChildren().clear();
             cell.getChildren().add(image);
+        });
+    }
+    public void clearCell(int row , int col){
+        Platform.runLater(() -> {
+            StackPane cell = gridCells[row][col];
+            cell.getChildren().clear();
+        });
     }
 
     public void moveZombie(Zombie zombie) {

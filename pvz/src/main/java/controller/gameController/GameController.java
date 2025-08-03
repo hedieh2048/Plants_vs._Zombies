@@ -80,6 +80,8 @@ public class GameController {
         else if (thread instanceof SunProducerThread) ((SunProducerThread)thread).stopThread();
 
         plantGrid[row][col] = null;
+
+        view.clearCell(row , col);
     }
 
     public void spawnZombie(ZombieType type, int row) {
