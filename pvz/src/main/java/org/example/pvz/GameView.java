@@ -198,6 +198,12 @@ public class GameView extends Application {
             tt.play();
         });
     }
+    public void removeBullet(Bullet bullet){
+        Platform.runLater(() -> {
+            ImageView imageView = bulletViews.remove(bullet);
+            root.getChildren().remove(imageView);
+        });
+    }
     public static void main(String[] args) {
         launch();
     }

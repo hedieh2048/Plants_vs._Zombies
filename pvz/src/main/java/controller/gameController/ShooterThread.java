@@ -26,9 +26,10 @@ public class ShooterThread extends Thread {
 
     @Override
     public void run() {
-        int delay = 1000 / plant.getFireRate();
+        int delay = 2000 / plant.getFireRate();
 
         while (isRunning()) {
+            if(controller.getZombieRows()[plant.getRow()].isEmpty())continue;
             Bullet bullet = new Bullet(plant);
             controller.addBullet(bullet);
             controller.getView().createBullet(bullet);

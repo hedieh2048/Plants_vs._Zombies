@@ -17,7 +17,7 @@ public class GameController {
     private final Map<Plant, Thread> plantThreads = new HashMap<>();
     private final Map<Zombie, Thread> zombieThreads = new HashMap<>();
 
-    ZombieSpawnerThread zombieSpawnerThread;
+    private ZombieSpawnerThread zombieSpawnerThread;
 
     private GameView view;
 
@@ -39,6 +39,17 @@ public class GameController {
 
     public GameView getView() {
         return view;
+    }
+    public Plant[][] getPlantGrid() {
+        return plantGrid;
+    }
+
+    public List<Zombie>[] getZombieRows() {
+        return zombieRows;
+    }
+
+    public List<Bullet> getBullets() {
+        return bullets;
     }
 
     public synchronized int getSun() {
@@ -147,14 +158,16 @@ public class GameController {
 
     public void removeBullet(Bullet bullet) {
         bullets.remove(bullet);
+        view.removeBullet(bullet);
     }
 
     public boolean checkBulletCollision(Bullet bullet) {
         List<Zombie> zombies = zombieRows[bullet.getShooter().getRow()];
         synchronized (zombies) {
-            for (int i = zombies.size() - 1; i >= 0; i--) {
+            for (int i = 0; i < zombies.size() ; i++) {
                 Zombie zombie = zombies.get(i);
                 if (zombie.getColumn() == bullet.getColumn()) {
+                    removeBullet(bullet);
                     zombie.setHealth(zombie.getHealth() - bullet.getShooter().getDamage());
                     if (zombie.getHealth() <= 0) {
                         if(zombie.getBackUp() == null) {
@@ -213,15 +226,5 @@ public class GameController {
         zombieThreads.clear();
     }
 
-    public Plant[][] getPlantGrid() {
-        return plantGrid;
-    }
 
-    public List<Zombie>[] getZombieRows() {
-        return zombieRows;
-    }
-
-    public List<Bullet> getBullets() {
-        return bullets;
-    }
 }
