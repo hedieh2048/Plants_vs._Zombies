@@ -158,6 +158,7 @@ public class GameController {
                     zombie.setHealth(zombie.getHealth() - bullet.getShooter().getDamage());
                     if (zombie.getHealth() <= 0) {
                         if(zombie.getBackUp() == null) {
+                            view.removeZombie(zombie);
                             Thread thread = zombieThreads.remove(zombie);
                             ((ZombieThread) thread).stopThread();
                             zombies.remove(i);

@@ -150,7 +150,9 @@ public class GameView extends Application {
     }
 
     public void attackZombie(Zombie zombie){
-        zombieViews.get(zombie).setImage(new Image(getClass().getResource("/org/example/pvz/" + zombie.getName() + "Attack.gif").toExternalForm()));
+        Platform.runLater(() -> {
+            zombieViews.get(zombie).setImage(new Image(getClass().getResource("/org/example/pvz/" + zombie.getName() + "Attack.gif").toExternalForm()));
+        });
     }
     public void createZombie(Zombie zombie) {
         Platform.runLater(() -> {
@@ -163,10 +165,18 @@ public class GameView extends Application {
         });
     }
     public void changeZombie(Zombie zombie){
-        ImageView imageView = zombieViews.remove(zombie);
-        Image image = new Image(getClass().getResource("/org/example/pvz/" + zombie.getBackUp().getName() + ".gif").toExternalForm());
-        imageView.setImage(image);
-        zombieViews.put(zombie.getBackUp() , imageView);
+        Platform.runLater(() -> {
+            ImageView imageView = zombieViews.remove(zombie);
+            Image image = new Image(getClass().getResource("/org/example/pvz/" + zombie.getBackUp().getName() + ".gif").toExternalForm());
+            imageView.setImage(image);
+            zombieViews.put(zombie.getBackUp(), imageView);
+        });
+    }
+    public void removeZombie(Zombie zombie){
+        Platform.runLater(() -> {
+            ImageView imageView = zombieViews.remove(zombie);
+            root.getChildren().remove(imageView);
+        });
     }
     public void createBullet(Bullet bullet){
         Platform.runLater(() -> {
