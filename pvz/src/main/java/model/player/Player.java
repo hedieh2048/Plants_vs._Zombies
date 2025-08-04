@@ -9,8 +9,10 @@ public class Player {
     private final int id;
     private String username;
     private String password;
-    private final List<Plant> unlockedPlants = new ArrayList<>();
+    private final List<String> unlockedPlants = new ArrayList<>();
     private int currentLevel;
+    private int losses;
+    private int wins;
     private static int count;
 
     public Player(String username, String password) {
@@ -36,6 +38,17 @@ public class Player {
         return id;
     }
 
+    public List<String> getUnlockedPlants() {
+        return unlockedPlants;
+    }
+    public int getLosses() {
+        return losses;
+    }
+
+    public int getWins() {
+        return wins;
+    }
+
     public void setPassword(String password) {
         this.password = password;
     }
@@ -48,7 +61,11 @@ public class Player {
         this.username = username;
     }
 
-    public List<Plant> getUnlockedPlants() {
-        return unlockedPlants;
+    public void setLosses(int losses) {
+        this.losses = losses;
+    }
+
+    public void setWins(int wins) {
+        this.wins = wins;
     }
 }
