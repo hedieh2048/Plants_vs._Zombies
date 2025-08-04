@@ -10,7 +10,6 @@ import javafx.scene.control.*;
 import javafx.scene.image.*;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
-import javafx.animation.AnimationTimer;
 import javafx.util.Duration;
 import model.plants.*;
 import model.zombies.*;
@@ -37,7 +36,7 @@ public class GameView extends Application {
     private Label sunLabel;
     private HBox top;
 
-    private int level=6;
+    private int level=3;
 
     private PlantType selectedPlant ;
 
@@ -52,7 +51,7 @@ public class GameView extends Application {
         root.getChildren().add(createGameGrid());
         gridPane.setLayoutY(120);
         gridPane.setLayoutX(270);
-        //---------------------------
+
         Image bgImage;
         if(level<=3)bgImage = new Image(getClass().getResource("/org/example/pvz/Frontyard.jpg").toExternalForm());
         else bgImage= new Image(getClass().getResource("/org/example/pvz/FrontyardNight.jpg").toExternalForm());
@@ -63,7 +62,7 @@ public class GameView extends Application {
 
         root.getChildren().add(imageView);
         imageView.toBack();
-        //--------------------------------
+
         Scene scene = new Scene(root, 800, 600);
         primaryStage.setScene(scene);
         primaryStage.setTitle("Plants vs Zombies");
@@ -141,7 +140,10 @@ public class GameView extends Application {
     }
 
     private void onCellClicked(int row, int col) {
-
+        if(selectedPlant == null){
+            controller.removePlant(row , col);
+            return;
+        }
         Plant plant = switch (selectedPlant.getCategory()) {
             case "Shooter" -> new ShooterPlant(selectedPlant , row , col);
             case "SunProducer" -> new SunProducerPlant(selectedPlant, row , col);
@@ -153,6 +155,7 @@ public class GameView extends Application {
             Image image = new Image(getClass().getResource("/org/example/pvz/" + plant.getName() + ".gif").toExternalForm());
             plantViews.put(plant , new ImageView(image));
             updateCell(row, col, plant);
+            selectedPlant = null;
         }
     }
 
@@ -176,12 +179,12 @@ public class GameView extends Application {
         });
     }
 
-    public void moveZombie(Zombie zombie) {
+    public void moveZombie(Zombie zombie , int interval) {
         Platform.runLater(() -> {
             ImageView img = zombieViews.get(zombie);
             if (img == null) return;
             img.setImage(new Image(getClass().getResource("/org/example/pvz/" + zombie.getName() + ".gif").toExternalForm()));
-            TranslateTransition tt = new TranslateTransition(Duration.seconds((5.0 / zombie.getSpeed())), img);
+            TranslateTransition tt = new TranslateTransition(Duration.millis(interval), img);
             tt.setByX(-CELL_WIDTH);
             tt.play();
         });

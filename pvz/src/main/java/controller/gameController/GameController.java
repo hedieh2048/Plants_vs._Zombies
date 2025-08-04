@@ -21,7 +21,7 @@ public class GameController {
 
     private GameView view;
 
-    private int sun = 150;
+    private int sun = 1000;
 
     public GameController() {
         for (int i = 0; i < rows; i++) {
@@ -124,7 +124,7 @@ public class GameController {
         view.changeZombie(zombie);
     }
 
-    public void moveZombieStep(Zombie zombie) {
+    public void moveZombieStep(Zombie zombie , int interval) {
         int row = zombie.getRow();
         int col = zombie.getColumn();
         int next = col - 1;
@@ -148,7 +148,7 @@ public class GameController {
         else {
 
             zombie.setColumn(next);
-            view.moveZombie(zombie);
+            view.moveZombie(zombie , interval);
         }
     }
 
@@ -167,14 +167,14 @@ public class GameController {
             for (int i = 0; i < zombies.size() ; i++) {
                 Zombie zombie = zombies.get(i);
                 if (zombie.getColumn() == bullet.getColumn()) {
+                    if(bullet.getShooter().getBulletType() == BulletType.ICE)
+                        ((ZombieThread)zombieThreads.get(zombie)).setSlow(1);
                     removeBullet(bullet);
                     zombie.setHealth(zombie.getHealth() - bullet.getShooter().getDamage());
                     if (zombie.getHealth() <= 0 || (zombie.getBackUp()!=null && zombie.getBackUp().getHealth()<=0)) {
                         if(zombie.getBackUp() == null) {
                             view.removeZombie(zombie);
-                            Thread thread = zombieThreads.remove(zombie);
-                            ((ZombieThread) thread).stopThread();
-                            zombies.remove(i);
+                            removeZombie(zombie);
                         }
                         else changeZombie(zombie);
                     }
@@ -183,6 +183,11 @@ public class GameController {
             }
         }
         return false;
+    }
+    public void removeZombie(Zombie zombie){
+        Thread thread = zombieThreads.remove(zombie);
+        ((ZombieThread) thread).stopThread();
+        zombieRows[zombie.getRow()].remove(zombie);
     }
 
     public void explodeAt(int row, int col, int radius) {
