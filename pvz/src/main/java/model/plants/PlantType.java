@@ -6,7 +6,7 @@ public enum PlantType {
     REPEATER("Repeater", "Shooter", 200, 20, 2, BulletType.NORMAL),
     PUFFSHROOM("PuffShroom", "Shooter", 0, 10, 2, BulletType.SMOKE),
     FUMESHROOM("FumeShroom", "Shooter", 75, 25, 1, BulletType.SMOKE),
-    SCAREDYSHROOM("ScaredyShroom", "Shooter", 125, 20, 2, BulletType.SMOKE),
+    SCAREDYSHROOM("ScaredyShroom", "Shooter", 25, 20, 2, BulletType.SMOKE),
 
     SUNFLOWER("Sunflower", "SunProducer", 50, 0, 0, null, 25, 10),
     SUNSHROOM("SunShroom", "SunProducer", 25, 0, 0, null, 15, 10),
