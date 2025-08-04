@@ -96,6 +96,12 @@ public class GameController {
         Plant plant = plantGrid[row][col];
         if (plant == null) return;
 
+        if(plant instanceof DefensivePlant && !plant.getName().equals("DyingWallNut")){
+            plantGrid[row][col] = ((DefensivePlant) plant).getBackUp();
+            view.updateCell(row , col , ((DefensivePlant) plant).getBackUp());
+            return;
+        }
+
         Thread thread = plantThreads.remove(plant);
         if (thread instanceof ShooterThread) ((ShooterThread)thread).stopThread();
         else if (thread instanceof SunProducerThread) ((SunProducerThread)thread).stopThread();
@@ -103,6 +109,23 @@ public class GameController {
         plantGrid[row][col] = null;
 
         view.clearCell(row , col);
+    }
+    public boolean checkScared(ShooterPlant plant){
+        for (int r = plant.getRow()-2; r <= plant.getRow()+2 ; r++) {
+            if (r < 0 || r >= rows) continue;
+
+            List<Zombie> zombies = zombieRows[r];
+            synchronized (zombies) {
+                for (Zombie zombie : zombies) {
+                    if (Math.abs(zombie.getColumn() - plant.getColumn()) <= 2) {
+                        view.setScared(true , plant);
+                        return true;
+                    }
+                }
+            }
+        }
+        view.setScared(false , plant);
+        return false;
     }
 
     public void spawnZombie(ZombieType type, int row) {
@@ -140,8 +163,6 @@ public class GameController {
             int newHealthPlant = plant.getHealth() - zombie.getDamage();
             plant.setHealth(newHealthPlant);
             if (newHealthPlant < 0) {
-                if(plant instanceof DefensivePlant && !plant.getName().equals("DyingWallNut"))
-                    plant(((DefensivePlant) plant).getBackUp() , row , next);
                 removePlant(row, next);
             }
         }

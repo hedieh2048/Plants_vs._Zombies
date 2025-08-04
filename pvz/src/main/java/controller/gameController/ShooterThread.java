@@ -29,7 +29,13 @@ public class ShooterThread extends Thread {
         int delay = 2000 / plant.getFireRate();
 
         while (isRunning()) {
-            if(controller.getZombieRows()[plant.getRow()].isEmpty())continue;
+            if(controller.getZombieRows()[row].isEmpty())continue;
+            if(plant.getName().equals("ScaredyShroom") && controller.checkScared(plant)){
+                try {
+                    Thread.sleep(delay);
+                } catch (InterruptedException ignored) {}
+                continue;
+            }
             Bullet bullet = new Bullet(plant);
             controller.addBullet(bullet);
             controller.getView().createBullet(bullet);
@@ -41,5 +47,6 @@ public class ShooterThread extends Thread {
             } catch (InterruptedException ignored) {}
         }
     }
+
 }
 

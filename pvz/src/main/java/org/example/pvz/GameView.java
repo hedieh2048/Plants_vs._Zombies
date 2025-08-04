@@ -36,7 +36,7 @@ public class GameView extends Application {
     private Label sunLabel;
     private HBox top;
 
-    private int level=6;
+    private int level=3;
 
     private PlantType selectedPlant ;
 
@@ -165,6 +165,7 @@ public class GameView extends Application {
             if(image == null) {
                 image = new ImageView(new Image(getClass().getResource("/org/example/pvz/" + plant.getName() + ".gif").toExternalForm()));
                 plantViews.put(plant , image);
+
             }
             StackPane cell = gridCells[row][col];
             cell.getChildren().clear();
@@ -178,7 +179,15 @@ public class GameView extends Application {
             cell.getChildren().clear();
         });
     }
-
+    public void setScared(boolean scared , ShooterPlant plant){
+        Platform.runLater(() -> {
+            ImageView imageView = plantViews.get(plant);
+            if (scared)
+                imageView.setImage(new Image(getClass().getResource("/org/example/pvz/" + plant.getName() + "Cry.gif").toExternalForm()));
+            else
+                imageView.setImage(new Image(getClass().getResource("/org/example/pvz/" + plant.getName() + ".gif").toExternalForm()));
+        });
+    }
     public void moveZombie(Zombie zombie , int interval) {
         Platform.runLater(() -> {
             ImageView img = zombieViews.get(zombie);
