@@ -22,7 +22,8 @@ public class ExplosivePlantThread extends Thread {
         } catch (InterruptedException ignored) {}
 
         int radius = plant.getRadius();
-        controller.explodeAt(row, col, radius);
+        if(plant.getName().equals("IceShroom")) controller.freezeZombies();
+        else controller.explodeAt(row, col, radius);
         controller.removePlant(row, col);
     }
 }

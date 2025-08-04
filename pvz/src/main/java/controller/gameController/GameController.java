@@ -206,7 +206,18 @@ public class GameController {
             }
         }
     }
-
+    public void freezeZombies(){
+        for (int i = 0 ; i<rows ; i++) {
+            List<Zombie> zombies = zombieRows[i];
+            synchronized (zombies) {
+                for (Zombie zombie : zombies) {
+                    ZombieThread zombieThread = (ZombieThread) zombieThreads.get(zombie);
+                    zombieThread.setSlow(1);
+                    zombieThread.setIced(2);
+                }
+            }
+        }
+    }
     public void stopGame() {
         zombieSpawnerThread.stopSpawning();
         for (Thread t : plantThreads.values()) {

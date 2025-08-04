@@ -40,12 +40,16 @@ public class ZombieThread extends Thread {
         int interval = 5000 / zombie.getSpeed();
 
         while (isRunning() && zombie.getColumn() >= 0) {
-            if(slow > 0){
-                slow--;
-                interval*=2;
-            }
             if(iced > 0) iced--;
-            else controller.moveZombieStep(zombie , interval);
+
+            else {
+                if(slow > 0){
+                    slow--;
+                    interval*=2;
+                }
+                controller.moveZombieStep(zombie, interval);
+            }
+
             try {
                 Thread.sleep(interval);
             } catch (InterruptedException ignored) {}
