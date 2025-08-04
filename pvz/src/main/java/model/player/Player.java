@@ -6,10 +6,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Player {
-    private final int id;
+    private int id;
     private String username;
     private String password;
-    private final List<String> unlockedPlants = new ArrayList<>();
+    private List<String> unlockedPlants = new ArrayList<>();
     private int currentLevel;
     private int losses;
     private int wins;
@@ -67,5 +67,13 @@ public class Player {
 
     public void setWins(int wins) {
         this.wins = wins;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setUnlockedPlants(List<String> unlockedPlants) {
+        this.unlockedPlants = unlockedPlants;
     }
 }
