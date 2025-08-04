@@ -169,9 +169,16 @@ public class GameController {
                 if (zombie.getColumn() == bullet.getColumn()) {
                     if(bullet.getShooter().getBulletType() == BulletType.ICE)
                         ((ZombieThread)zombieThreads.get(zombie)).setSlow(1);
-                    removeBullet(bullet);
-                    zombie.setHealth(zombie.getHealth() - bullet.getShooter().getDamage());
-                    if (zombie.getHealth() <= 0 || (zombie.getBackUp()!=null && zombie.getBackUp().getHealth()<=0)) {
+                    if(!bullet.getShooter().getName().equals("FumeShroom"))
+                        removeBullet(bullet);
+                    if(bullet.getShooter().getName().equals("FumeShroom") && zombie.getName().equals("ScreenDoorZombie"))
+                        zombie.getBackUp().setHealth(zombie.getBackUp().getHealth() - bullet.getShooter().getDamage());
+                    else zombie.setHealth(zombie.getHealth() - bullet.getShooter().getDamage());
+                    if((zombie.getBackUp()!=null && zombie.getBackUp().getHealth()<=0)){
+                        view.dieZombie(zombie);
+                        removeZombie(zombie);
+                    }
+                    if (zombie.getHealth() <= 0) {
                         if(zombie.getBackUp() == null) {
                             view.dieZombie(zombie);
                             removeZombie(zombie);
