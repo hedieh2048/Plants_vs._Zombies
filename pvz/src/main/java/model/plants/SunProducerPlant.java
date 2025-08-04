@@ -17,4 +17,8 @@ public class SunProducerPlant extends Plant {
     public int getSunProduction() {
         return sunProduction;
     }
+
+    public void setSunProduction(int sunProduction) {
+        this.sunProduction = sunProduction;
+    }
 }

@@ -7,6 +7,7 @@ public class SunProducerThread extends Thread {
     private final SunProducerPlant plant;
     private final int row, col;
     private boolean running = true;
+    private int suns=0;
 
     public SunProducerThread(GameController controller, SunProducerPlant plant, int row, int col) {
         this.controller = controller;
@@ -29,7 +30,8 @@ public class SunProducerThread extends Thread {
 
         while (isRunning()) {
             controller.getView().produceSun(row, col, plant.getSunProduction());
-
+            suns++;
+            if(suns == 5)plant.setSunProduction(25);
             try {
                 Thread.sleep(interval);
             } catch (InterruptedException ignored) {}
