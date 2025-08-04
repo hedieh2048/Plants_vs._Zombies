@@ -39,7 +39,7 @@ public class GameView extends Application {
 
     private int level=6;
 
-    private PlantType selectedPlant = PlantType.PEASHOOTER;
+    private PlantType selectedPlant ;
 
     private final BorderPane root = new BorderPane();
 
@@ -247,6 +247,17 @@ public class GameView extends Application {
         Platform.runLater(() -> {
             ImageView imageView = bulletViews.remove(bullet);
             root.getChildren().remove(imageView);
+        });
+    }
+    public void produceSun(int row , int col , int value){
+        Platform.runLater(() -> {
+            ImageView imageView = new ImageView(new Image(getClass().getResource("/org/example/pvz/Sun.jpg").toExternalForm()));
+            imageView.setOnMouseClicked(event -> {
+                controller.addSun(value);
+                sunLabel.setText(Integer.toString(controller.getSun()));
+                gridCells[row][col].getChildren().remove(imageView);
+            });
+            gridCells[row][col].getChildren().add(imageView);
         });
     }
     public static void main(String[] args) {

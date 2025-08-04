@@ -28,7 +28,7 @@ public class SunProducerThread extends Thread {
         int interval = plant.getCycleTime() * 1000;
 
         while (isRunning()) {
-            controller.generateSunAt(row, col, plant.getSunProduction());
+            controller.getView().produceSun(row, col, plant.getSunProduction());
 
             try {
                 Thread.sleep(interval);

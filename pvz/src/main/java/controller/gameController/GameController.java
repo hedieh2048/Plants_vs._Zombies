@@ -185,13 +185,6 @@ public class GameController {
         return false;
     }
 
-    public void generateSunAt(int row, int col, int amount) {
-    }
-
-    public void collectSun(int amount) {
-        addSun(amount);
-    }
-
     public void explodeAt(int row, int col, int radius) {
         for (int r = row - radius; r <= row + radius; r++) {
             if (r < 0 || r >= rows) continue;
