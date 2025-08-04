@@ -73,6 +73,9 @@ public class GameView extends Application {
         controller.setZombieSpawnerThread(spawnerThread);
         spawnerThread.start();
 
+        SunProducerThread sunProducerThread = new SunProducerThread(controller);
+        controller.setSunProducerThread(sunProducerThread);
+        sunProducerThread.start();
 
 
     }

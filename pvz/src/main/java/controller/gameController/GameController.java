@@ -18,10 +18,11 @@ public class GameController {
     private final Map<Zombie, Thread> zombieThreads = new HashMap<>();
 
     private ZombieSpawnerThread zombieSpawnerThread;
+    private SunProducerThread sunProducerThread;
 
     private GameView view;
 
-    private int sun = 1000;
+    private int sun = 50;
 
     public GameController() {
         for (int i = 0; i < rows; i++) {
@@ -35,6 +36,10 @@ public class GameController {
 
     public void setView(GameView view) {
         this.view = view;
+    }
+
+    public void setSunProducerThread(SunProducerThread sunProducerThread) {
+        this.sunProducerThread = sunProducerThread;
     }
 
     public GameView getView() {
@@ -79,7 +84,7 @@ public class GameController {
         if (plant instanceof ShooterPlant) {
             thread = new ShooterThread(this, (ShooterPlant) plant, row, col);
         } else if (plant instanceof SunProducerPlant) {
-            thread = new SunProducerThread(this, (SunProducerPlant) plant, row, col);
+            thread = new SunProducerPlantThread(this, (SunProducerPlant) plant, row, col);
         } else if (plant instanceof ExplosivePlant) {
             thread = new ExplosivePlantThread(this, (ExplosivePlant) plant, row, col);
         }
@@ -104,7 +109,7 @@ public class GameController {
 
         Thread thread = plantThreads.remove(plant);
         if (thread instanceof ShooterThread) ((ShooterThread)thread).stopThread();
-        else if (thread instanceof SunProducerThread) ((SunProducerThread)thread).stopThread();
+        else if (thread instanceof SunProducerPlantThread) ((SunProducerPlantThread)thread).stopThread();
 
         plantGrid[row][col] = null;
 
@@ -248,9 +253,10 @@ public class GameController {
     }
     public void stopGame() {
         zombieSpawnerThread.stopSpawning();
+        sunProducerThread.stopThread();
         for (Thread t : plantThreads.values()) {
             if (t instanceof ShooterThread s) s.stopThread();
-            else if (t instanceof SunProducerThread s) s.stopThread();
+            else if (t instanceof SunProducerPlantThread s) s.stopThread();
         }
 
         for (Thread thread : zombieThreads.values()) {
