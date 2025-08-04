@@ -173,7 +173,7 @@ public class GameController {
                     zombie.setHealth(zombie.getHealth() - bullet.getShooter().getDamage());
                     if (zombie.getHealth() <= 0 || (zombie.getBackUp()!=null && zombie.getBackUp().getHealth()<=0)) {
                         if(zombie.getBackUp() == null) {
-                            view.removeZombie(zombie);
+                            view.dieZombie(zombie);
                             removeZombie(zombie);
                         }
                         else changeZombie(zombie);
@@ -197,11 +197,10 @@ public class GameController {
             List<Zombie> zombies = zombieRows[r];
             synchronized (zombies) {
                 for (int i = zombies.size() - 1; i >= 0; i--) {
-                    Zombie z = zombies.get(i);
-                    if (Math.abs(z.getColumn() - col) <= radius) {
-                        Thread thread = zombieThreads.remove(z);
-                        if (thread instanceof ZombieThread) ((ZombieThread)thread).stopThread();
-                        zombies.remove(i);
+                    Zombie zombie = zombies.get(i);
+                    if (Math.abs(zombie.getColumn() - col) <= radius) {
+                        removeZombie(zombie);
+                        view.explodeZombie(zombie);
                     }
                 }
             }

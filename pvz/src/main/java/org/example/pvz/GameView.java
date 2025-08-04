@@ -36,7 +36,7 @@ public class GameView extends Application {
     private Label sunLabel;
     private HBox top;
 
-    private int level=3;
+    private int level=6;
 
     private PlantType selectedPlant ;
 
@@ -213,17 +213,31 @@ public class GameView extends Application {
             zombieViews.put(zombie.getBackUp(), imageView);
         });
     }
-    public void removeZombie(Zombie zombie){
+    public void removeZombie(ImageView imageView){
         Platform.runLater(() -> {
-            ImageView imageView = zombieViews.remove(zombie);
-            if(zombie.getName().equals("LostNewspaperZombie"))imageView.setImage(new Image(getClass().getResource("/org/example/pvz/Die.gif").toExternalForm()));
-            else imageView.setImage(new Image(getClass().getResource("/org/example/pvz/ZombieDie.gif").toExternalForm()));
             TranslateTransition tt = new TranslateTransition(Duration.seconds(3) , imageView);
             tt.setByX(0);
             tt.play();
             tt.setOnFinished(event -> {
                 root.getChildren().remove(imageView);
             });
+        });
+    }
+    public void explodeZombie(Zombie zombie){
+        Platform.runLater(() -> {
+            ImageView imageView = zombieViews.remove(zombie);
+            imageView.setImage(new Image(getClass().getResource("/org/example/pvz/BoomDie.gif").toExternalForm()));
+            removeZombie(imageView);
+        });
+    }
+    public void dieZombie(Zombie zombie){
+        Platform.runLater(() -> {
+            ImageView imageView = zombieViews.remove(zombie);
+            if (zombie.getName().equals("LostNewspaperZombie"))
+                imageView.setImage(new Image(getClass().getResource("/org/example/pvz/Die.gif").toExternalForm()));
+            else
+                imageView.setImage(new Image(getClass().getResource("/org/example/pvz/ZombieDie.gif").toExternalForm()));
+            removeZombie(imageView);
         });
     }
     public void createBullet(Bullet bullet){
