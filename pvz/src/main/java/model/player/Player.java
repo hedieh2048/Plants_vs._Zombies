@@ -1,16 +1,23 @@
-package model;
+package model.player;
+
+import model.plants.Plant;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Player {
-    private String id;
+    private final int id;
     private String username;
     private String password;
+    private final List<Plant> unlockedPlants = new ArrayList<>();
     private int currentLevel;
+    private static int count;
 
-    public Player(String id, String username, String password, int currentLevel) {
-        this.id = id;
+    public Player(String username, String password) {
+        this.id = ++count;
         this.username = username;
         this.password = password;
-        this.currentLevel = currentLevel;
+        this.currentLevel = 1;
     }
 
     public String getPassword() {
@@ -25,11 +32,8 @@ public class Player {
         return currentLevel;
     }
 
-    public String getId() {
+    public int getId() {
         return id;
-    }
-    public void setId(String id) {
-        this.id = id;
     }
 
     public void setPassword(String password) {
@@ -44,4 +48,7 @@ public class Player {
         this.username = username;
     }
 
+    public List<Plant> getUnlockedPlants() {
+        return unlockedPlants;
+    }
 }
