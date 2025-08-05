@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane prefHeight="400.0" prefWidth="550.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.pvz.Settings">
+   <children>
+      <ImageView fitHeight="400.0" fitWidth="606.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@talk.jpg" />
+         </image>
+      </ImageView>
+      <TextField fx:id="usernameField" layoutX="202.0" layoutY="154.0" onAction="#goNext" prefHeight="25.0" prefWidth="226.0" />
+      <TextField fx:id="passwordField" layoutX="203.0" layoutY="217.0" prefHeight="25.0" prefWidth="226.0" />
+      <ChoiceBox fx:id="soundChoiceBox" layoutX="280.0" layoutY="279.0" prefHeight="25.0" prefWidth="113.0" />
+      <Label layoutX="133.0" layoutY="158.0" text="Username" />
+      <Label layoutX="134.0" layoutY="221.0" text="Password" />
+      <Label layoutX="151.0" layoutY="283.0" text="Sound" />
+      <Button fx:id="submitBtn" layoutX="262.0" layoutY="342.0" mnemonicParsing="false" onAction="#submit" style="-fx-background-color: black;" text="Submit" textFill="WHITE" />
+      <Label layoutX="245.0" layoutY="14.0" text="Settings" textFill="#ff0202">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>
