@@ -10,6 +10,7 @@ public class DatabaseManager {
         String command = "SELECT * FROM players WHERE username = " + username;
         try  {
             ResultSet rs = new MySQLConnection().ExecuteQuery(command);
+            if(rs == null)return null;
             if (rs.next()) {
                 Player player = new Player(rs.getString("username"), rs.getString("password"));
                 player.setId(rs.getInt("id"));
