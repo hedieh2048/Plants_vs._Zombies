@@ -27,7 +27,7 @@ public class PlayerController {
 
     public boolean signup(String username, String password) {
         if (database.getPlayer(username) != null) return false;
-        Player player = new Player(username, password);
+        Player player = new Player(database.getLastId()+1 ,username, password);
         database.savePlayer(player);
         this.currentPlayer = player;
         return true;

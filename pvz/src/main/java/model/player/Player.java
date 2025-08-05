@@ -13,10 +13,9 @@ public class Player {
     private int currentLevel;
     private int losses;
     private int wins;
-    private static int count;
 
-    public Player(String username, String password) {
-        this.id = ++count;
+    public Player(int id , String username, String password) {
+        this.id = id;
         this.username = username;
         this.password = password;
         this.currentLevel = 1;
