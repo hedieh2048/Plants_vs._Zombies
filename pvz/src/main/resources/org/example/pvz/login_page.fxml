@@ -17,7 +17,7 @@
             <Image url="@talk.jpg" />
          </image>
       </ImageView>
-      <Label layoutX="257.0" layoutY="14.0" text="LOGIN" textFill="#f40000">
+      <Label fx:id="messageLabel" alignment="CENTER" layoutX="36.0" layoutY="14.0" prefHeight="25.0" prefWidth="487.0" text="Enter your username and password" textFill="#f40000">
          <font>
             <Font name="Berlin Sans FB" size="16.0" />
          </font>
