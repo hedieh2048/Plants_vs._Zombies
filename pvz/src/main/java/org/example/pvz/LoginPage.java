@@ -35,6 +35,7 @@ public class LoginPage {
     @FXML
     void login(ActionEvent event) {
         if(controller.login(usernameField.getText() , passwordField.getText())){
+            HomePage.setPlayer(controller.getCurrentPlayer());
             FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("home_page.fxml"));
             try {
                 Scene scene = new Scene(fxmlLoader.load());

@@ -12,6 +12,7 @@ import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import model.plants.*;
+import model.player.Player;
 import model.zombies.*;
 
 import java.util.HashMap;
@@ -36,12 +37,17 @@ public class GameView extends Application {
     private Label sunLabel;
     private HBox top;
 
+    private Player player;
     private int level=3;
 
     private PlantType selectedPlant ;
 
     private final BorderPane root = new BorderPane();
 
+    public GameView(int level , Player player){
+        this.level=level;
+        this.player=player;
+    }
 
 
     @Override

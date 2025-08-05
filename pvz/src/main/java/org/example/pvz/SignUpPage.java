@@ -36,6 +36,7 @@ public class SignUpPage {
     @FXML
     void signUp(ActionEvent event) {
         if(controller.signup(usernameField.getText() , passwordField.getText())){
+            HomePage.setPlayer(controller.getCurrentPlayer());
             FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("home_page.fxml"));
             try {
                 Scene scene = new Scene(fxmlLoader.load());
