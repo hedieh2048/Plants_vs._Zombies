@@ -24,6 +24,12 @@ public class HomePage implements Initializable {
     @FXML
     private Button nightBtn;
 
+    @FXML
+    private Button ScoreboardBtn;
+
+    @FXML
+    private Button settingBtn;
+
     private static Player player;
 
     public static void setPlayer(Player player) {
@@ -49,6 +55,15 @@ public class HomePage implements Initializable {
 
     @FXML
     void goNight(ActionEvent event) {
+
+    }
+    @FXML
+    void goScoreboard(ActionEvent event) {
+
+    }
+
+    @FXML
+    void goSetting(ActionEvent event) {
 
     }
 
