@@ -6,20 +6,8 @@ import java.sql.*;
 import java.util.*;
 
 public class DatabaseManager {
-    private static final String URL = "jdbc:mysql://localhost:3306/pvz_game";
-    private static final String USER = "your_username";
-    private static final String PASSWORD = "your_password";
-
-    public DatabaseManager() {
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
-        }
-    }
-
     public Player getPlayer(String username) {
-        String command = "SELECT * FROM players WHERE username = ?";
+        String command = "SELECT * FROM players WHERE username = " + username;
         try  {
             ResultSet rs = new MySQLConnection().ExecuteQuery(command);
             if (rs.next()) {
