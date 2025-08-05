@@ -150,7 +150,6 @@ public class GameView extends Application {
 
     private void onCellClicked(int row, int col) {
         if(selectedPlant == null){
-            controller.removePlant(row , col);
             return;
         }
         Plant plant = switch (selectedPlant.getCategory()) {
