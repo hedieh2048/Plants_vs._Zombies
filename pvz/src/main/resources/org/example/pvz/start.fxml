@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="450.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.pvz.StartPage">
+   <children>
+      <ImageView fitHeight="450.0" fitWidth="600.0" pickOnBounds="true" preserveRatio="false">
+         <image>
+            <Image url="@Untitled.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="loginBtn" alignment="CENTER" contentDisplay="CENTER" layoutX="224.0" layoutY="103.0" onMouseClicked="#login" prefHeight="40.0" prefWidth="126.0" text="Login" textFill="#11b106">
+         <font>
+            <Font name="Lucida Sans Demibold Italic" size="30.0" />
+         </font>
+      </Label>
+      <Label fx:id="signUpBtn" alignment="CENTER" contentDisplay="CENTER" layoutX="220.0" layoutY="174.0" onMouseClicked="#signup" prefHeight="40.0" prefWidth="133.0" text="Sign up" textFill="#11b106">
+         <font>
+            <Font name="Lucida Sans Demibold Italic" size="28.0" />
+         </font>
+      </Label>
+      <Label fx:id="exitBtn" alignment="CENTER" contentDisplay="CENTER" layoutX="494.0" layoutY="397.0" onMouseClicked="#exit" prefHeight="29.0" prefWidth="91.0" text="Exit" textFill="#801803">
+         <font>
+            <Font name="Lucida Sans Demibold Italic" size="24.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>
