@@ -21,7 +21,7 @@ public class SunProducerThread extends Thread {
     public void run() {
         while (running) {
             try {
-                Thread.sleep(20000);
+                Thread.sleep(10000);
 
                 int row = random.nextInt(rows);
                 int col = random.nextInt(cols);
