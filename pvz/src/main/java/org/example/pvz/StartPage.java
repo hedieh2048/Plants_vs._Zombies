@@ -38,7 +38,14 @@ public class StartPage {
 
     @FXML
     void signup(MouseEvent event) {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("signup_page.fxml"));
+        try {
+            Scene scene = new Scene(fxmlLoader.load());
+            HelloApplication.getStage().setScene(scene);
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
 
+        }
     }
 
 }
