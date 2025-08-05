@@ -21,7 +21,7 @@ public class StartPage {
 
     @FXML
     void exit(MouseEvent event) {
-
+        System.exit(0);
     }
 
     @FXML
