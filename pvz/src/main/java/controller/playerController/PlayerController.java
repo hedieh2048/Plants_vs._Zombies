@@ -6,6 +6,15 @@ import model.player.Player;
 public class PlayerController {
     private Player currentPlayer;
     private final DatabaseManager database = new DatabaseManager();
+    static private PlayerController playerController;
+
+    private PlayerController(){}
+
+    public static PlayerController getPlayerController() {
+        if(playerController == null)
+            playerController = new PlayerController();
+        return playerController;
+    }
 
     public boolean login(String username, String password) {
         Player player = database.getPlayer(username);
