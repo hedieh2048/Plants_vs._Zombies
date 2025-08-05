@@ -72,7 +72,7 @@ public class HomePage implements Initializable {
         for(int i=0 ; i<buttonBar.getButtons().size() ; i++){
             if(i < player.getCurrentLevel()){
                 Button button = (Button) buttonBar.getButtons().get(i);
-                button.setStyle("-fx-background-color : green");
+                button.setStyle("-fx-background-color : lightgreen");
                 int level = i+1;
                 button.setOnAction(actionEvent -> {
                     new GameView(level , player).start(HelloApplication.getStage());
