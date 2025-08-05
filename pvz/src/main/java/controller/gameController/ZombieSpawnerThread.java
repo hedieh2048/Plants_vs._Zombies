@@ -22,7 +22,7 @@ public class ZombieSpawnerThread extends Thread {
 
         while (running) {
             try {
-                int waitTime = 3000 + random.nextInt(10000);
+                int waitTime = 8000 + random.nextInt(10000);
                 Thread.sleep(waitTime);
 
                 int row = random.nextInt(5);
