@@ -7,7 +7,7 @@ import java.util.*;
 
 public class DatabaseManager {
     public Player getPlayer(String username) {
-        String command = "SELECT * FROM players WHERE username = " + username;
+        String command = String.format("SELECT * FROM players WHERE username = '%s' " , username);
         try  {
             ResultSet rs = new MySQLConnection().ExecuteQuery(command);
             if(rs == null)return null;
