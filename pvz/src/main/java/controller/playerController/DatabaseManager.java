@@ -20,7 +20,7 @@ public class DatabaseManager {
 
                 String unlocked = rs.getString("unlocked_plants");
                 if (unlocked != null && !unlocked.isEmpty()) {
-                    player.setUnlockedPlants(Arrays.asList(unlocked.split(",")));
+                    player.setUnlockedPlants(new ArrayList<>(Arrays.asList(unlocked.split(","))));
                 }
 
                 return player;
