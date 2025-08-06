@@ -8,8 +8,8 @@ public enum PlantType {
     FUMESHROOM("FumeShroom", "Shooter", 75, 25, 1, BulletType.SMOKE),
     SCAREDYSHROOM("ScaredyShroom", "Shooter", 25, 20, 2, BulletType.SMOKE),
 
-    SUNFLOWER("Sunflower", "SunProducer", 50, 0, 0, null, 25, 10),
-    SUNSHROOM("SunShroom", "SunProducer", 25, 0, 0, null, 15, 10),
+    SUNFLOWER("Sunflower", "SunProducer", 50, 0, 0, null, 25, 5),
+    SUNSHROOM("SunShroom", "SunProducer", 25, 0, 0, null, 15, 5),
 
     WALLNUT("WallNut", "Defensive", 50, 0, 0, null, 0, 0, 2),
     HALFWALLNUT("HalfWallNut", "Defensive", 0, 0, 0, null, 0, 0, 2),

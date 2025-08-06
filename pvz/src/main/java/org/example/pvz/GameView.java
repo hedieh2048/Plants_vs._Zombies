@@ -83,6 +83,11 @@ public class GameView extends Application {
         controller.setSunProducerThread(sunProducerThread);
         sunProducerThread.start();
 
+        int waves = (level <= 3) ? level : level-3;
+        GameTimerThread timerThread = new GameTimerThread(controller , waves);
+        controller.setGameTimerThread(timerThread);
+        timerThread.start();
+
 
     }
 

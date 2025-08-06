@@ -19,6 +19,7 @@ public class GameController {
 
     private ZombieSpawnerThread zombieSpawnerThread;
     private SunProducerThread sunProducerThread;
+    private GameTimerThread gameTimerThread;
 
     private GameView view;
 
@@ -34,6 +35,9 @@ public class GameController {
         this.zombieSpawnerThread = zombieSpawnerThread;
     }
 
+    public void setGameTimerThread(GameTimerThread gameTimerThread) {
+        this.gameTimerThread = gameTimerThread;
+    }
     public void setView(GameView view) {
         this.view = view;
     }
@@ -41,7 +45,9 @@ public class GameController {
     public void setSunProducerThread(SunProducerThread sunProducerThread) {
         this.sunProducerThread = sunProducerThread;
     }
-
+    public ZombieSpawnerThread getZombieSpawnerThread() {
+        return zombieSpawnerThread;
+    }
     public GameView getView() {
         return view;
     }
@@ -177,6 +183,13 @@ public class GameController {
             view.moveZombie(zombie , interval);
         }
     }
+    public boolean allZombiesDead(){
+        for(List zombies : zombieRows){
+            if(!zombies.isEmpty())
+                return false;
+        }
+        return true;
+    }
 
     public void addBullet(Bullet bullet) {
         bullets.add(bullet);
@@ -254,6 +267,8 @@ public class GameController {
     public void stopGame() {
         zombieSpawnerThread.stopSpawning();
         sunProducerThread.stopThread();
+        gameTimerThread.stopTimer();
+
         for (Thread t : plantThreads.values()) {
             if (t instanceof ShooterThread s) s.stopThread();
             else if (t instanceof SunProducerPlantThread s) s.stopThread();
