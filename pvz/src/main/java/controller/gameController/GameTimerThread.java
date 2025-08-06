@@ -1,5 +1,6 @@
 package controller.gameController;
 
+import controller.playerController.PlayerController;
 import model.zombies.ZombieType;
 
 public class GameTimerThread extends Thread {
@@ -46,6 +47,7 @@ public class GameTimerThread extends Thread {
 
     private void checkAndEndGame() {
         if (controller.allZombiesDead()) {
+            PlayerController.getPlayerController().increaseWins(controller.getLevel());
             controller.getView().endGame("win");
             controller.stopGame();
         } else {

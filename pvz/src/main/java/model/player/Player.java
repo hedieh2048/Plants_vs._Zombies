@@ -19,6 +19,8 @@ public class Player {
         this.username = username;
         this.password = password;
         this.currentLevel = 1;
+        unlockedPlants.add("SUNFLOWER");
+        unlockedPlants.add("PEASHOOTER");
     }
 
     public String getPassword() {

@@ -1,5 +1,6 @@
 package controller.gameController;
 
+import controller.playerController.PlayerController;
 import model.plants.*;
 import model.zombies.*;
 import org.example.pvz.GameView;
@@ -7,6 +8,10 @@ import org.example.pvz.GameView;
 import java.util.*;
 
 public class GameController {
+    private final PlayerController playerController = PlayerController.getPlayerController();
+
+    private int level;
+
     private final int rows = 5;
     private final int cols = 9;
 
@@ -23,12 +28,14 @@ public class GameController {
 
     private GameView view;
 
-    private int sun = 50;
+    private int sun = 0;
 
-    public GameController() {
+    public GameController(GameView view , int level) {
         for (int i = 0; i < rows; i++) {
             zombieRows[i] = Collections.synchronizedList(new ArrayList<>());
         }
+        this.view=view;
+        this.level=level;
     }
 
     public void setZombieSpawnerThread(ZombieSpawnerThread zombieSpawnerThread) {
@@ -51,16 +58,13 @@ public class GameController {
     public GameView getView() {
         return view;
     }
-    public Plant[][] getPlantGrid() {
-        return plantGrid;
-    }
 
     public List<Zombie>[] getZombieRows() {
         return zombieRows;
     }
 
-    public List<Bullet> getBullets() {
-        return bullets;
+    public int getLevel() {
+        return level;
     }
 
     public synchronized int getSun() {
@@ -73,10 +77,6 @@ public class GameController {
 
     public synchronized void spendSun(int amount) {
         sun -= amount;
-    }
-
-    public int getCols() {
-        return cols;
     }
 
     public boolean plant(Plant plant, int row, int col) {
@@ -165,6 +165,7 @@ public class GameController {
 
         if (next < 0) {
             view.endGame("lose");
+            playerController.increaseLosses();
             stopGame();
             return;
         }

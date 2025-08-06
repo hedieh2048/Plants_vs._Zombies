@@ -43,12 +43,38 @@ public class PlayerController {
         return currentPlayer;
     }
 
-    public void increaseWins() {
+    public void increaseWins(int level) {
         currentPlayer.setWins(currentPlayer.getWins() + 1);
+        if(level == currentPlayer.getCurrentLevel()){
+            if(level==1){
+                unlockPlant("SNOEPEA");
+                unlockPlant("CHERRYBOMB");
+            }
+            if(level==2){
+                unlockPlant("WALLNUT");
+                unlockPlant("REPEATER");
+            }
+            if(level == 3){
+                unlockPlant("SUNSHROOM");
+                unlockPlant("PUFFSHROOM");
+            }
+            if(level == 4){
+                unlockPlant("DOOMSHROOM");
+                unlockPlant("FUMESHROOM");
+            }
+            if(level == 5){
+                unlockPlant("ICESHROOM");
+                unlockPlant("SCAREDYSHROOM");
+            }
+            currentPlayer.setCurrentLevel(currentPlayer.getCurrentLevel()+1);
+            saveProgress();
+        }
     }
 
     public void increaseLosses() {
         currentPlayer.setLosses(currentPlayer.getLosses() + 1);
+        saveProgress();
+
     }
 
     public void unlockPlant(String plantName) {
