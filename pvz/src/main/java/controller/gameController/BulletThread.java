@@ -14,7 +14,7 @@ public class BulletThread extends Thread {
 
     @Override
     public void run() {
-        while (bullet.getColumn() < controller.getCols()) {
+        while (bullet.getColumn() < 9) {
             boolean hit = controller.checkBulletCollision(bullet);
             if (hit) break;
 

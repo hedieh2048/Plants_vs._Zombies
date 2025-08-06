@@ -91,7 +91,7 @@ public class HomePage implements Initializable {
                 button.setStyle("-fx-background-color : lightgreen");
                 int level = i+1;
                 button.setOnAction(actionEvent -> {
-                    new GameView(level , player).start(HelloApplication.getStage());
+                    new GameView(level).start(HelloApplication.getStage());
                 });
             }
         }

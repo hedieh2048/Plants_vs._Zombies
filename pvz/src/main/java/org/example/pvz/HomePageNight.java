@@ -81,7 +81,7 @@ public class HomePageNight implements Initializable {
                 Button button = (Button) buttonBar.getButtons().get(i);
                 button.setStyle("-fx-background-color : green");
                 button.setOnAction(actionEvent -> {
-                    new GameView(level , HomePage.getPlayer()).start(HelloApplication.getStage());
+                    new GameView(level).start(HelloApplication.getStage());
                 });
             }
         }

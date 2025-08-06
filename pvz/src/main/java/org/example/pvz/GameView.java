@@ -31,7 +31,7 @@ public class GameView extends Application {
     private final int ROWS = 5;
     private final int COLS = 9;
 
-    private final GameController controller = new GameController();
+    private final GameController controller ;
     private final StackPane[][] gridCells = new StackPane[ROWS][COLS];
 
     private final Map<Zombie, ImageView> zombieViews = new HashMap<>();
@@ -42,16 +42,15 @@ public class GameView extends Application {
     private Label sunLabel;
     private HBox top;
 
-    private Player player;
     private int level=3;
 
     private PlantType selectedPlant ;
 
     private final BorderPane root = new BorderPane();
 
-    public GameView(int level , Player player){
+    public GameView(int level){
         this.level=level;
-        this.player=player;
+        controller = new GameController(this , level);
     }
 
 
