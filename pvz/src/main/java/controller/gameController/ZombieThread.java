@@ -37,9 +37,9 @@ public class ZombieThread extends Thread {
 
     @Override
     public void run() {
-        int interval = 5000 / zombie.getSpeed();
 
         while (isRunning() && zombie.getColumn() >= 0) {
+            int interval = 5000 / zombie.getSpeed();
             if(iced > 0) iced--;
 
             else {
