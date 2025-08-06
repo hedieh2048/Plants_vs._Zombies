@@ -68,4 +68,8 @@ public enum PlantType {
     public int getCycleTime() { return cycleTime; }
     public int getHealth() { return health; }
     public int getRadius() { return radius; }
+
+    public boolean isNightSpecial() {
+        return nightSpecial;
+    }
 }
