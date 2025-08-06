@@ -29,6 +29,7 @@ public class ZombieSpawnerThread extends Thread {
             try {
                 int waitTime = minMilliSec + random.nextInt(3000);
                 Thread.sleep(waitTime);
+                if(!running)break;
                 int row = random.nextInt(5);
                 int typeNumber = random.nextInt(7);
                 ZombieType type;
