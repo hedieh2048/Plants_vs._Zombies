@@ -59,6 +59,8 @@ public class GameTimerThread extends Thread {
                     break;
                 }
             }
+            PlayerController.getPlayerController().increaseWins(controller.getLevel());
+            controller.getView().endGame("win");
             controller.stopGame();
         }
     }
