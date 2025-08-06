@@ -57,7 +57,7 @@ public class HomePageNight implements Initializable {
 
     @FXML
     void goScoreboard(ActionEvent event) {
-
+        new ScoreboardPage(HomePage.getPlayer()).start(HelloApplication.getStage());
     }
 
     @FXML

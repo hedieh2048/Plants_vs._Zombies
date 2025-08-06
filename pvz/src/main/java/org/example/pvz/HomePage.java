@@ -67,6 +67,7 @@ public class HomePage implements Initializable {
     }
     @FXML
     void goScoreboard(ActionEvent event) {
+        new ScoreboardPage(player).start(HelloApplication.getStage());
 
     }
 
