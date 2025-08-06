@@ -163,7 +163,7 @@ public class GameController {
         int col = zombie.getColumn();
         int next = col - 1;
 
-        if (next < 0) {
+        if (col == 0) {
             view.endGame("lose");
             playerController.increaseLosses();
             stopGame();
