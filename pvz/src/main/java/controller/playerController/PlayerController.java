@@ -47,7 +47,7 @@ public class PlayerController {
         currentPlayer.setWins(currentPlayer.getWins() + 1);
         if(level == currentPlayer.getCurrentLevel()){
             if(level==1){
-                unlockPlant("SNOEPEA");
+                unlockPlant("SNOWPEA");
                 unlockPlant("CHERRYBOMB");
             }
             if(level==2){
