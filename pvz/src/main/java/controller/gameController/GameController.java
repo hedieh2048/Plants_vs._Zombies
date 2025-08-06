@@ -164,6 +164,7 @@ public class GameController {
         int next = col - 1;
 
         if (next < 0) {
+            view.endGame("lose");
             stopGame();
             return;
         }

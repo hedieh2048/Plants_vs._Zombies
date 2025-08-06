@@ -4,17 +4,22 @@ import controller.gameController.*;
 import javafx.animation.TranslateTransition;
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.*;
 import javafx.scene.layout.*;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import model.plants.*;
 import model.player.Player;
 import model.zombies.*;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -299,6 +304,26 @@ public class GameView extends Application {
             gridCells[row][col].getChildren().add(imageView);
         });
     }
+    public void endGame(String status){
+        Platform.runLater(() -> {
+            String path = new File("src/main/resources/org/example/pvz/" + status + ".mp3").toURI().toString();
+            MediaPlayer mediaPlayer = new MediaPlayer(new Media(path));
+            mediaPlayer.setVolume(1);
+            mediaPlayer.play();
+            FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("home_page.fxml"));
+            try {
+                Scene scene = new Scene(fxmlLoader.load());
+                HelloApplication.getStage().setFullScreen(false);
+                HelloApplication.getStage().setScene(scene);
+
+
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+
+            }
+        });
+    }
+
     public static void main(String[] args) {
         launch();
     }

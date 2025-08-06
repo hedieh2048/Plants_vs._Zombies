@@ -46,6 +46,7 @@ public class GameTimerThread extends Thread {
 
     private void checkAndEndGame() {
         if (controller.allZombiesDead()) {
+            controller.getView().endGame("win");
             controller.stopGame();
         } else {
 
