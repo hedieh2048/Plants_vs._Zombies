@@ -89,10 +89,7 @@ public class ScoreboardPage extends Application {
             }
         });
 
-        HBox bottomBox = new HBox(backButton);
-        bottomBox.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
-        bottomBox.setPadding(new Insets(10, 0, 0, 10));
-        root.setBottom(bottomBox);
+        root.setBottom(backButton);
 
         Scene scene = new Scene(root, 800, 400);
         primaryStage.setScene(scene);
