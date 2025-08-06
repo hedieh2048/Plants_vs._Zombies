@@ -28,6 +28,7 @@ public class HelloApplication extends Application {
         String path = new File("src/main/resources/org/example/pvz/Grasswalk.mp3").toURI().toString();
         mediaPlayer = new MediaPlayer(new Media(path));
         mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+        mediaPlayer.setVolume(0.5);
         mediaPlayer.play();
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("start.fxml"));
         Scene scene = new Scene(fxmlLoader.load() );

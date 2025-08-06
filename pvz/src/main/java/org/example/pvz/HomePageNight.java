@@ -62,7 +62,15 @@ public class HomePageNight implements Initializable {
 
     @FXML
     void goSetting(ActionEvent event) {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("settings.fxml"));
+        try {
+            Scene scene = new Scene(fxmlLoader.load());
+            HelloApplication.getStage().setScene(scene);
 
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
+
+        }
     }
 
     @Override
