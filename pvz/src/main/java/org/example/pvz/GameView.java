@@ -1,6 +1,7 @@
 package org.example.pvz;
 
 import controller.gameController.*;
+import controller.playerController.PlayerController;
 import javafx.animation.TranslateTransition;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -105,30 +106,15 @@ public class GameView extends Application {
         sunLabel = new Label(Integer.toString(controller.getSun()));
         sunLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: black; -fx-padding: 30px 27px 0px 27px; -fx-font-weight: bold; ");
         top.getChildren().add(sunLabel);
-        if(level <= 3){
-            addCard(PlantType.PEASHOOTER);
-            addCard(PlantType.SUNFLOWER);
-            if(level >= 2){
-                addCard(PlantType.SNOWPEA);
-                addCard(PlantType.CHERRYBOMB);
-            }
-            if(level == 3){
-                addCard(PlantType.REPEATER);
-                addCard(PlantType.WALLNUT);
-            }
+
+        for(String plantName : PlayerController.getPlayerController().getCurrentPlayer().getUnlockedPlants()){
+            PlantType plantType = PlantType.valueOf(plantName);
+            if(level>3 || !plantType.isNightSpecial())
+                addCard(plantType);
         }
-        else{
-            addCard(PlantType.PUFFSHROOM);
-            addCard(PlantType.SUNSHROOM);
-            if(level >= 5){
-                addCard(PlantType.FUMESHROOM);
-                addCard(PlantType.DOOMSHROOM);
-            }
-            if(level == 6){
-                addCard(PlantType.ICESHROOM);
-                addCard(PlantType.SCAREDYSHROOM);
-            }
-        }
+
+
+
 
     }
     void addCard(PlantType type){
