@@ -13,6 +13,7 @@ import javafx.scene.image.*;
 import javafx.scene.layout.*;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import model.plants.*;
@@ -74,6 +75,8 @@ public class GameView extends Application {
         root.getChildren().add(imageView);
         imageView.toBack();
 
+        createBackBtn();
+
         Scene scene = new Scene(root, 800, 600);
         primaryStage.setScene(scene);
         primaryStage.setTitle("Plants vs Zombies");
@@ -113,11 +116,26 @@ public class GameView extends Application {
                 addCard(plantType);
         }
 
-
-
-
     }
-    void addCard(PlantType type){
+    private void createBackBtn(){
+        Button backButton = new Button("Back");
+        backButton.setTextFill(Color.GREEN);
+        backButton.setStyle("-fx-font-size: 16px; -fx-padding: 5 20; -fx-background-color: lightgray");
+        backButton.setOnAction(e -> {
+            controller.stopGame();
+            FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("home_page.fxml"));
+            try {
+                Scene scene = new Scene(fxmlLoader.load());
+                HelloApplication.getStage().setScene(scene);
+
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+
+            }
+        });
+        root.setBottom(backButton);
+    }
+    private void addCard(PlantType type){
         ImageView imageView = new ImageView(new Image(getClass().getResource("/org/example/pvz/" + type.getName() +"Card.jpg").toExternalForm()));
         imageView.setOnMouseClicked(event ->{
             selectedPlant = type;
