@@ -28,7 +28,7 @@ public class GameController {
 
     private GameView view;
 
-    private int sun = 0;
+    private int sun = 50;
 
     public GameController(GameView view , int level) {
         for (int i = 0; i < rows; i++) {
@@ -247,8 +247,9 @@ public class GameController {
                 for (int i = zombies.size() - 1; i >= 0; i--) {
                     Zombie zombie = zombies.get(i);
                     if (Math.abs(zombie.getColumn() - col) <= radius) {
-                        removeZombie(zombie);
                         view.explodeZombie(zombie);
+                        removeZombie(zombie);
+
                     }
                 }
             }
