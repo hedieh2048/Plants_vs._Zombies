@@ -87,9 +87,11 @@ public class GameView extends Application {
         controller.setZombieSpawnerThread(spawnerThread);
         spawnerThread.start();
 
-        SunProducerThread sunProducerThread = new SunProducerThread(controller);
-        controller.setSunProducerThread(sunProducerThread);
-        sunProducerThread.start();
+        if(level <= 3) {
+            SunProducerThread sunProducerThread = new SunProducerThread(controller);
+            controller.setSunProducerThread(sunProducerThread);
+            sunProducerThread.start();
+        }
 
         int waves = (level <= 3) ? level : level-3;
         GameTimerThread timerThread = new GameTimerThread(controller , waves);
